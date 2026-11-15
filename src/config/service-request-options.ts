@@ -8,7 +8,7 @@
 type FormOption<Id extends string = string> = { id: Id; label: string };
 
 /** Shown under "Prefer to speak with our security team?" on the form. */
-export const quoteRequestEmail = "bids@deltacon1.com";
+export const quoteRequestEmail = "info@deltacon1.com";
 
 export const primaryServiceTypes = [
   { id: "on-site-guards", label: "On-site security guard services" },
