@@ -13,6 +13,7 @@ import {
   MapPin,
   Phone,
   Receipt,
+  ShieldCheck,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -154,6 +155,7 @@ export default async function LocationPage({
     training,
     industries,
     regionalFocus,
+    technology,
     pricing,
     government,
     areas,
@@ -167,7 +169,11 @@ export default async function LocationPage({
     `${companyDetails.name}, ${formatOfficeAddress(office)}`,
   );
   const regionalTopics =
-    regionalFocus?.topics.filter((topic) => topic.paragraphs.length > 0) ?? [];
+    regionalFocus?.topics.filter(
+      (topic) => topic.paragraphs.length > 0 || Boolean(topic.list?.length),
+    ) ?? [];
+  // A page without approved rates shows its pricing text without a table.
+  const hasRateTable = pricing.rates.length > 0;
 
   return (
     <>
@@ -319,11 +325,19 @@ export default async function LocationPage({
             eyebrow="Pricing"
             title={pricing.title}
           />
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <div
+            className={
+              hasRateTable
+                ? "grid grid-cols-1 items-start gap-10 lg:grid-cols-2"
+                : "grid max-w-4xl grid-cols-1 items-start gap-10"
+            }
+          >
             <div className="flex flex-col gap-5">
-              <h3 className="text-2xl font-bold text-navy-900 uppercase">
-                {pricing.ratesTitle}
-              </h3>
+              {hasRateTable && (
+                <h3 className="text-2xl font-bold text-navy-900 uppercase">
+                  {pricing.ratesTitle}
+                </h3>
+              )}
               {pricing.summary.map((paragraph) => (
                 <p
                   key={paragraph}
@@ -341,65 +355,67 @@ export default async function LocationPage({
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
-            <div className="flex flex-col gap-3">
-              <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
-                <table className="w-full text-left">
-                  <caption className="bg-navy-900 px-5 py-4 text-left font-heading text-base font-bold tracking-wide text-white">
-                    {pricing.ratesTableCaption}
-                  </caption>
-                  <thead>
-                    <tr className="border-b-2 border-gold-500 text-sm text-navy-900">
-                      <th scope="col" className="px-5 py-3 font-semibold">
-                        Security Service
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-5 py-3 text-right font-semibold"
-                      >
-                        Estimated Hourly Billing Rate
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {pricing.rates.map((rate) => (
-                      <tr key={rate.service}>
-                        <th
-                          scope="row"
-                          className="px-5 py-3.5 font-medium text-navy-900"
-                        >
-                          {rate.service}
-                          {rate.detail && (
-                            <span className="block text-sm font-normal text-muted-foreground">
-                              {rate.detail}
-                            </span>
-                          )}
+            {hasRateTable && (
+              <div className="flex flex-col gap-3">
+                <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                  <table className="w-full text-left">
+                    <caption className="bg-navy-900 px-5 py-4 text-left font-heading text-base font-bold tracking-wide text-white">
+                      {pricing.ratesTableCaption}
+                    </caption>
+                    <thead>
+                      <tr className="border-b-2 border-gold-500 text-sm text-navy-900">
+                        <th scope="col" className="px-5 py-3 font-semibold">
+                          Security Service
                         </th>
-                        {rate.minimumPerHour === null ? (
-                          <td className="px-5 py-3.5 text-right">
-                            <Link
-                              href={requestProposalHref(location)}
-                              className="font-heading text-lg font-bold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700"
-                            >
-                              Request a Custom Quote
-                            </Link>
-                          </td>
-                        ) : (
-                          <td className="px-5 py-3.5 text-right font-heading text-xl font-bold whitespace-nowrap text-gold-700">
-                            {formatRate(rate)}
-                          </td>
-                        )}
+                        <th
+                          scope="col"
+                          className="px-5 py-3 text-right font-semibold"
+                        >
+                          Estimated Hourly Billing Rate
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {pricing.rates.map((rate) => (
+                        <tr key={rate.service}>
+                          <th
+                            scope="row"
+                            className="px-5 py-3.5 font-medium text-navy-900"
+                          >
+                            {rate.service}
+                            {rate.detail && (
+                              <span className="block text-sm font-normal text-muted-foreground">
+                                {rate.detail}
+                              </span>
+                            )}
+                          </th>
+                          {rate.minimumPerHour === null ? (
+                            <td className="px-5 py-3.5 text-right">
+                              <Link
+                                href={requestProposalHref(location)}
+                                className="font-heading text-lg font-bold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700"
+                              >
+                                Request a Custom Quote
+                              </Link>
+                            </td>
+                          ) : (
+                            <td className="px-5 py-3.5 text-right font-heading text-xl font-bold whitespace-nowrap text-gold-700">
+                              {formatRate(rate)}
+                            </td>
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p
+                  role="note"
+                  className="rounded-lg border-l-4 border-navy-700 bg-white px-4 py-3 text-sm font-medium text-navy-900"
+                >
+                  {pricing.disclaimer}
+                </p>
               </div>
-              <p
-                role="note"
-                className="rounded-lg border-l-4 border-navy-700 bg-white px-4 py-3 text-sm font-medium text-navy-900"
-              >
-                {pricing.disclaimer}
-              </p>
-            </div>
+            )}
           </div>
           {pricing.proposal && (
             <div className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
@@ -497,8 +513,59 @@ export default async function LocationPage({
               </article>
             ))}
           </div>
+          {services.link && (
+            <Link
+              href={services.link.href}
+              className="inline-flex items-center gap-2 self-start font-semibold text-gold-700 hover:text-navy-900"
+            >
+              {services.link.label}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          )}
         </div>
       </section>
+
+      {/* Technology platform (optional, e.g. DeltaGuard) */}
+      {technology && (
+        <section
+          aria-labelledby="technology-heading"
+          className="bg-paper section-spacing"
+        >
+          <div className="page-container flex flex-col gap-10">
+            <SectionHeading
+              id="technology-heading"
+              eyebrow="Technology"
+              title={technology.title}
+              description={technology.introduction.join(" ")}
+            />
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {technology.features.map((feature) => (
+                <li
+                  key={feature.title}
+                  className="flex flex-col gap-2 rounded-xl bg-white p-6 shadow-sm"
+                >
+                  <ShieldCheck
+                    aria-hidden="true"
+                    className="size-7 text-gold-600"
+                  />
+                  <h3 className="font-heading text-lg font-bold text-navy-900">
+                    {feature.title}
+                  </h3>
+                  <p className="text-muted-foreground">{feature.text}</p>
+                </li>
+              ))}
+            </ul>
+            {technology.closing.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="max-w-4xl rounded-lg border-l-4 border-gold-500 bg-white px-5 py-4 leading-relaxed text-navy-900"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 5. Training advantage (summary; details on /training-advantage) */}
       <section
@@ -596,8 +663,15 @@ export default async function LocationPage({
               id="regional-focus-heading"
               eyebrow={location.name}
               title={regionalFocus.title}
+              description={regionalFocus.introduction?.join(" ")}
             />
-            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+            <div
+              className={
+                regionalTopics.length === 2
+                  ? "grid grid-cols-1 items-start gap-6 lg:grid-cols-2"
+                  : "grid grid-cols-1 items-start gap-6 lg:grid-cols-3"
+              }
+            >
               {regionalTopics.map((topic) => (
                 <article
                   key={topic.title}
@@ -614,9 +688,18 @@ export default async function LocationPage({
                       {paragraph}
                     </p>
                   ))}
+                  {topic.list && <CheckList items={topic.list} />}
                 </article>
               ))}
             </div>
+            {regionalFocus.closing && (
+              <p
+                role="note"
+                className="max-w-4xl rounded-lg border-l-4 border-navy-700 bg-white px-5 py-4 text-sm leading-relaxed font-medium text-navy-900"
+              >
+                {regionalFocus.closing}
+              </p>
+            )}
           </div>
         </section>
       )}
@@ -919,16 +1002,26 @@ export default async function LocationPage({
           <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
             {gettingStarted.steps.map((step, index) => (
               <li
-                key={step.title}
+                key={step.text}
                 className="flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm"
               >
                 <span className="font-heading text-sm font-semibold tracking-[0.2em] text-gold-700 uppercase">
                   Step {index + 1}
                 </span>
-                <h3 className="text-lg leading-snug font-bold text-navy-900">
-                  {step.title}
-                </h3>
-                <p className="text-muted-foreground">{step.text}</p>
+                {step.title && (
+                  <h3 className="text-lg leading-snug font-bold text-navy-900">
+                    {step.title}
+                  </h3>
+                )}
+                <p
+                  className={
+                    step.title
+                      ? "text-muted-foreground"
+                      : "leading-snug font-semibold text-navy-900"
+                  }
+                >
+                  {step.text}
+                </p>
               </li>
             ))}
           </ol>

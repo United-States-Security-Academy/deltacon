@@ -132,8 +132,18 @@ export type Location = {
   };
   services: {
     title: string;
+    /** Shown under the heading; leave empty for none. */
     introduction: string;
     sections: LocationServiceSection[];
+    /** A link under the service cards, e.g. to /services. */
+    link?: LocationLink;
+  };
+  /** The DeltaGuard platform (or similar), shown before the training band. */
+  technology?: {
+    title: string;
+    introduction: string[];
+    features: TitledText[];
+    closing: string[];
   };
   /** Short local summary; the details are on /training-advantage. */
   training: { title: string; summary: string[]; link: LocationLink };
@@ -145,7 +155,10 @@ export type Location = {
   /** Region-specific security topics; hidden until a topic has text. */
   regionalFocus?: {
     title: string;
-    topics: { title: string; paragraphs: string[] }[];
+    introduction?: string[];
+    topics: { title: string; paragraphs: string[]; list?: string[] }[];
+    /** A note under the topics. */
+    closing?: string;
   };
   pricing: {
     title: string;
@@ -197,8 +210,10 @@ export type Location = {
   };
   gettingStarted: {
     title: string;
+    /** Shown under the heading; leave empty for none. */
     introduction: string;
-    steps: { title: string; text: string }[];
+    /** A step may be a single sentence, without a title. */
+    steps: { title?: string; text: string }[];
   };
   faq: { title: string; items: LocationFaq[] };
   finalCallToAction: {
@@ -1710,8 +1725,606 @@ const dallasFortWorth: Location = {
   },
 };
 
+// --- El Paso & Far West Texas -----------------------------------------------
+//
+// Copy: "El Paso & Far West Texas Security Services", revised landing page,
+// December 2026. Its internal-only notes (pages 7–8) are not on the page.
+
+const elPasoFarWestTexas: Location = {
+  slug: "el-paso-far-west-texas",
+  name: "El Paso & Far West Texas",
+  isHeadquarters: false,
+  businessName: "Deltacon Security Group – El Paso",
+  requestFormSiteLocation: "El Paso, TX",
+  search: {
+    title: "Security Guard Services El Paso, TX | Deltacon Security",
+    description:
+      "Veteran-owned El Paso security company offering armed and unarmed guards, mobile patrol, fire watch and 24/7 support. Call 915-701-5123.",
+  },
+  hubSummary:
+    "We provide armed and unarmed security officers, vehicle patrols, fire watch and specialized protective services for businesses, government agencies, industrial facilities and residential communities across El Paso and Far West Texas.",
+  office: {
+    name: "El Paso Office",
+    streetAddress: "1756 Onizuka Dr.",
+    city: "El Paso",
+    stateCode: "TX",
+    postalCode: "79936",
+    phoneDisplay: "915-701-5123",
+    phoneInternational: "+19157015123",
+    email: companyDetails.email,
+    // TODO(site owner): El Paso office hours, e.g. "Mon–Fri 8 a.m.–5 p.m.".
+    hours: null,
+    // TODO(site owner): El Paso office map coordinates (latitude/longitude).
+    // Not guessed: wrong coordinates hurt local search.
+    coordinates: null,
+  },
+  showClientNames: false,
+  hero: {
+    heading: "Professional Security Guard Services in El Paso, Texas",
+    tagline: "Veteran-owned. Texas DPS licensed. Supported around the clock.",
+    introduction:
+      "Protect your people, property and operations with Deltacon Security Group. We provide armed and unarmed security officers, vehicle patrols, fire watch and specialized protective services for businesses, government agencies, industrial facilities and residential communities across El Paso and Far West Texas.",
+    primaryCallToAction: "Request a Customized Security Proposal",
+    secondaryCallToAction: "Call Our El Paso Office",
+    placesServed: {
+      counties: [
+        "Brewster",
+        "Culberson",
+        "El Paso",
+        "Hudspeth",
+        "Jeff Davis",
+        "Presidio",
+      ],
+      citiesAndTowns: [
+        "El Paso",
+        "Socorro",
+        "Horizon City",
+        "San Elizario",
+        "Anthony",
+        "Canutillo",
+        "Vinton",
+        "Clint",
+        "Fabens",
+        "Tornillo",
+        "Sparks",
+        "Agua Dulce",
+        "Fort Bliss",
+        "Homestead Meadows",
+        "Westway",
+      ],
+    },
+  },
+  partner: {
+    title: "Local Service. Statewide Operational Support.",
+    leadParagraphs: [
+      "El Paso's role in the U.S.–Mexico border economy creates distinctive security demands for manufacturing plants, freight facilities, warehouses, public institutions and commercial properties. Deltacon develops site-specific security programs around your operating hours, risk profile, staffing requirements and budget.",
+    ],
+    paragraphs: [
+      "Our regional coordination is backed by veteran-led management, a 24-hour Security Operations Center (SOC), company-owned security technology, field supervision and two licensed training academies. We combine trained personnel with documented performance standards so clients can see how their security program is being delivered.",
+    ],
+    // TODO(site owner): replace with an authentic photo of Deltacon officers
+    // in El Paso (and update the description to match it).
+    photo: {
+      image: mobilePatrolImage,
+      altText:
+        "Deltacon Security Group marked patrol vehicles parked side by side",
+    },
+  },
+  services: {
+    title: "Security Services Tailored to Your Property",
+    introduction: "",
+    sections: [
+      {
+        title: "Armed Security Guards (Level III)",
+        paragraphs: [
+          "Commissioned officers for elevated-risk assignments, government facilities, industrial sites and high-value assets.",
+        ],
+        links: [
+          {
+            label: "Armed security officers",
+            href: "/services/armed-security-officers",
+          },
+        ],
+      },
+      {
+        title: "Unarmed Security Guards (Level II)",
+        paragraphs: [
+          "Visible deterrence, access control, visitor assistance, foot patrols and incident documentation.",
+        ],
+        links: [
+          {
+            label: "Unarmed security officers",
+            href: "/services/unarmed-security-officers",
+          },
+        ],
+      },
+      {
+        title: "Vehicle Security Patrols",
+        paragraphs: [
+          "Scheduled or dedicated mobile patrols, perimeter inspections, parking areas and after-hours property checks.",
+        ],
+        links: [{ label: "Mobile patrol", href: "/services/mobile-patrol" }],
+      },
+      {
+        title: "24-Hour Fire Watch",
+        paragraphs: [
+          "Dedicated personnel for impaired fire protection systems, construction or hot-work environments, in accordance with applicable site requirements.",
+        ],
+        links: [{ label: "Fire watch", href: "/services/fire-watch" }],
+      },
+      {
+        title: "Alarm and Emergency Response",
+        paragraphs: [
+          "Alarm investigation, incident escalation, temporary staffing, disaster-related deployments and continuity support.",
+        ],
+        links: [
+          {
+            label: "Emergency & rapid response",
+            href: "/services/emergency-rapid-response",
+          },
+        ],
+      },
+      {
+        title: "Personal Protection (Level IV)",
+        paragraphs: [
+          "Discreet protective services for executives, business leaders and high-profile individuals.",
+        ],
+        links: [
+          {
+            label: "Personal protection",
+            href: "/services/personal-protection",
+          },
+        ],
+      },
+      {
+        title: "Off-Duty Law Enforcement",
+        paragraphs: [
+          "Coordination of appropriately authorized officers, subject to availability and assignment requirements.",
+        ],
+        links: [
+          { label: "Off-duty police", href: "/services/off-duty-police" },
+        ],
+      },
+      {
+        title: "Sports and Special Event Security",
+        paragraphs: [
+          "Credential checks, event access control, venue protection and crowd management support.",
+        ],
+        // No dedicated event security page exists yet.
+      },
+      {
+        title: "Government and Critical Infrastructure Protection",
+        paragraphs: [
+          "Contract-specific protective services for public facilities, sensitive assets and infrastructure operators.",
+        ],
+        links: [
+          {
+            label: "Government contracting",
+            href: "/government-contracting",
+          },
+          {
+            label: "Critical infrastructure security",
+            href: "/industries/critical-infrastructure",
+          },
+        ],
+      },
+    ],
+    link: { label: "Explore our full service portfolio", href: "/services" },
+  },
+  technology: {
+    title: "The DeltaGuard Advantage",
+    introduction: [
+      "Your security program should be accountable, not invisible. DeltaGuard is Deltacon's internally developed, owned and maintained security workforce management platform. It connects field personnel, supervisors and our 24-hour SOC, giving authorized clients greater visibility into contracted services.",
+    ],
+    features: [
+      {
+        title: "Location and Patrol Verification",
+        text: "GPS tracking, geofencing, location history, scheduled customizable patrol tours, GPS/barcode checkpoints and validation questions.",
+      },
+      {
+        title: "Operational Reporting",
+        text: "Real-time daily activity and incident reports, photographic and video documentation, and interactive incident analytics.",
+      },
+      {
+        title: "Workforce Management",
+        text: "Scheduling, electronic clock-in/out, onboarding and periodic continuing education.",
+      },
+      {
+        title: "Officer Safety",
+        text: "Lone-worker monitoring, safety check-ins and SOS panic alerts routed to the SOC for escalation.",
+      },
+      {
+        title: "Client Visibility",
+        text: "Authorized access to relevant schedules, reports and security activity, subject to access controls and contractual arrangements.",
+      },
+    ],
+    closing: [
+      "These capabilities help document patrol completion, identify service exceptions, coordinate response and support evidence-based operational decisions. Technology complements trained officers and direct supervision; it is not a substitute for emergency services.",
+    ],
+  },
+  training: {
+    title: "Two Company-Owned Security Training Academies",
+    summary: [
+      "United States Security Academy (USSA), Texas training school license #F28377901, and Deltacon Tactical Academy, Texas training school license #Y07327301.",
+      "Our in-house instructors support Level II, III and IV training, firearms proficiency, continuing education, de-escalation, fire watch, healthcare security, event security and site-specific instruction. Instructor resources include Level I alarm, Level III classroom and firearms, Level IV personal protection and continuing education credentials.",
+      "This internal training capability supports consistent officer development, contract readiness, assignment-specific preparation and documented competency. All licensing instruction and qualification activities are subject to applicable requirements.",
+    ],
+    link: trainingAdvantageLink,
+  },
+  industries: {
+    title: "Industries We Protect",
+    introduction: [],
+    sections: [
+      {
+        title: "Government and Public Institutions",
+        links: [
+          {
+            label: "Government contracting",
+            href: "/government-contracting",
+          },
+        ],
+      },
+      {
+        title: "Hospitals and Behavioral Healthcare Facilities",
+        links: [
+          { label: "Healthcare security", href: "/industries/healthcare" },
+        ],
+      },
+      {
+        title: "Schools, Colleges and Universities",
+        links: [
+          {
+            label: "Educational campus security",
+            href: "/industries/educational-corporate-campus",
+          },
+        ],
+      },
+      {
+        title: "Manufacturing and Industrial Operations",
+        // No dedicated manufacturing industry page exists yet.
+      },
+      {
+        title: "Warehouses and Distribution Centers",
+        links: [
+          {
+            label: "Warehousing & storage security",
+            href: "/industries/warehousing-storage",
+          },
+        ],
+      },
+      {
+        title: "Retail and Commercial Real Estate",
+        links: [
+          { label: "Retail security", href: "/industries/retail" },
+          {
+            label: "Commercial real estate security",
+            href: "/industries/commercial-real-estate",
+          },
+        ],
+      },
+      {
+        title: "Hotels, Apartments and Gated Communities",
+        links: [
+          {
+            label: "Hospitality security",
+            href: "/industries/hospitality-tourism",
+          },
+          {
+            label: "Residential security",
+            href: "/industries/gated-multi-unit-residential",
+          },
+        ],
+      },
+      {
+        title: "Construction Projects",
+        links: [
+          {
+            label: "Construction site security",
+            href: "/industries/construction",
+          },
+        ],
+      },
+      {
+        title: "Transportation and Border Commerce",
+        links: [
+          {
+            label: "Ports of entry security",
+            href: "/industries/ports-of-entry",
+          },
+        ],
+      },
+      {
+        title: "Entertainment and Sports Venues",
+        // No dedicated venue security page exists yet.
+      },
+      {
+        title: "Data Centers and Critical Infrastructure",
+        links: [
+          { label: "Data center security", href: "/industries/data-centers" },
+          {
+            label: "Critical infrastructure security",
+            href: "/industries/critical-infrastructure",
+          },
+        ],
+      },
+      {
+        title: "Food Processing and Cold Storage",
+        // No dedicated food processing page exists yet.
+      },
+    ],
+  },
+  regionalFocus: {
+    title: "Industrial, Logistics and Border Commerce Security",
+    introduction: [
+      "From truck yards and distribution centers to manufacturing campuses, Deltacon helps clients protect inventory, maintain controlled access and support uninterrupted operations. Our approach reflects the practical needs of Borderplex businesses operating on the U.S. side of the border.",
+    ],
+    topics: [
+      {
+        title: "Facilities We Support",
+        paragraphs: [],
+        list: [
+          "Automotive manufacturers and component suppliers; electronics and electrical equipment manufacturers.",
+          "Food processing, packaging and refrigerated storage facilities.",
+          "Distribution centers, fulfillment hubs, warehouses and industrial parks.",
+          "Freight and intermodal terminals, trucking fleets, importers, exporters and customs brokerage facilities.",
+          "Construction and engineering companies and U.S.-based businesses supporting maquiladora operations.",
+        ],
+      },
+      {
+        title: "Industrial Security Capabilities",
+        paragraphs: [],
+        list: [
+          "Gatehouse security, driver and visitor verification, vehicle access control and credential checks.",
+          "Cargo security support, loading dock monitoring, perimeter patrols and restricted-area access control.",
+          "Inventory protection, after-hours monitoring, incident documentation and coordinated emergency escalation.",
+        ],
+      },
+    ],
+    closing:
+      "Where requested, post orders and reporting can support client-defined Customs Trade Partnership Against Terrorism (CTPAT) security procedures. This does not imply that Deltacon is CTPAT-certified or performs customs or immigration enforcement.",
+  },
+  pricing: {
+    title: "How Much Does Security Cost in El Paso?",
+    summary: [
+      "We provide customized written proposals based on officer credentials, location, coverage hours, number of posts, equipment, risk exposure and contract duration. Overnight, holiday, remote and emergency assignments may require additional resources. Call 915-701-5123 for a site-specific estimate.",
+    ],
+    ratesTitle: "Estimated El Paso Security Service Billing Rates",
+    ratesTableCaption:
+      "Estimated hourly billing rates for common security assignments in El Paso",
+    // The source document lists preliminary El Paso rates "for management
+    // approval" and asks to keep them off the public page, so no rate table
+    // is shown. TODO(site owner): once approved, set this to
+    // estimatedBillingRates (the same rates as Houston and Dallas).
+    rates: [],
+    disclaimer:
+      "These figures are preliminary budgeting estimates, not guaranteed contract rates, fixed prices, or binding offers.",
+    proposal: {
+      title: "Request a Customized Security Proposal",
+      paragraphs: [],
+      callPrompt: "Call our El Paso office:",
+    },
+    link: pricingGuideLink,
+  },
+  government: {
+    title: "Government and Critical Infrastructure Contracting",
+    introduction: [
+      "Deltacon Global Inc., doing business as Deltacon Security Group, is an SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB). We welcome federal, state, county and municipal opportunities and subcontracting partnerships with government prime contractors.",
+      "Our capabilities include protective security personnel, access management, facility patrols, alarm response, emergency staffing, contract-specific training, electronic reporting and documented quality assurance. Military installation work, including Fort Bliss, is subject to contract award, applicable authorization and installation access requirements.",
+    ],
+    listIntroduction: "Procurement:",
+    list: [
+      "Primary NAICS 561612 (Security Guards and Patrol Services).",
+      "SAM.gov registration.",
+      "Texas CMBL registration.",
+      "Texas VetHUB certification.",
+      `Texas DPS license #${companyDetails.securityLicenseNumber}.`,
+    ],
+    paragraphs: [],
+    email: governmentContactEmail,
+    link: {
+      label: "Request our corporate capability statement",
+      href: "/government-contracting",
+    },
+  },
+  areas: {
+    title: "Our El Paso and Far West Texas Coverage Area",
+    introduction:
+      "Six counties: Brewster, Culberson, El Paso, Hudspeth, Jeff Davis and Presidio. Cities and communities:",
+    cityGroups: [
+      {
+        name: null,
+        cities: [
+          "El Paso",
+          "Socorro",
+          "Horizon City",
+          "San Elizario",
+          "Anthony",
+          "Canutillo",
+          "Vinton",
+          "Clint",
+          "Fabens",
+          "Tornillo",
+          "Sparks",
+          "Agua Dulce",
+          "Fort Bliss",
+          "Homestead Meadows",
+          "Westway",
+        ],
+      },
+    ],
+    paragraphs: [
+      "Permanent, temporary, seasonal and emergency assignments are available subject to location, staffing and operational requirements.",
+    ],
+    officeTitle: "Our El Paso Office",
+    officeDescription:
+      "An El Paso point of contact backed by corporate operational resources.",
+    // TODO(site owner): replace with an authentic photo of the El Paso office
+    // or El Paso officers (and update the description to match it).
+    photo: {
+      image: armedSecurityOfficersImage,
+      altText:
+        "Deltacon security officer in a protective vest training on a firing range",
+    },
+  },
+  whyChoose: {
+    title: "Why Choose Deltacon Security Group?",
+    introduction: [],
+    reasons: [
+      {
+        title: "Veteran-Led Leadership",
+        text: "Discipline, accountability and mission-focused service.",
+      },
+      {
+        title: "Local Coordination",
+        text: "An El Paso point of contact backed by corporate operational resources.",
+      },
+      {
+        title: "24/7 Security Operations Center",
+        text: "Continuous communications, escalation and coordination support.",
+      },
+      {
+        title: "Quality Assurance",
+        text: "Field inspections, supervisory reviews, performance tracking and corrective action.",
+      },
+      {
+        title: "Scalable Staffing",
+        text: "Resources for short-term, ongoing and emergency requirements, subject to availability.",
+      },
+      {
+        title: "Demonstrated Experience",
+        text: "Public-sector facilities, healthcare, commercial properties and major entertainment assignments.",
+      },
+    ],
+  },
+  awards: {
+    title: "National Recognition and Corporate Credentials",
+    introduction: [
+      "Our government and commercial experience includes Texas state agency facilities, countywide protective services, healthcare environments and special events. Ask our team for relevant references and a capability statement tailored to your procurement.",
+    ],
+    // TODO(site owner): the source document asks to verify these before
+    // publishing. The Government Contracting page still says HIRE Vets
+    // "seven consecutive years (2019–2025)".
+    items: [
+      {
+        title: "2026 Inc. 5000 Honoree",
+        text: "No. 2,216; 152% three-year revenue growth.",
+      },
+      {
+        title: "HIRE Vets Medallion Award",
+        text: "U.S. Department of Labor HIRE Vets Medallion Award: eight consecutive years (2019–2026); 2026 Platinum, medium employer category.",
+      },
+      {
+        title: "SBA-Certified SDVOSB and Texas VetHUB",
+        text: "SBA-certified SDVOSB and Texas VetHUB veteran-owned business certification.",
+      },
+      {
+        title: "Texas DPS Security Company License",
+        text: `Texas DPS private security company license #${companyDetails.securityLicenseNumber}.`,
+      },
+      {
+        title: "Congressional Record Recognition",
+        text: "Congressional Record recognition, February 5, 2020.",
+      },
+    ],
+  },
+  gettingStarted: {
+    title: "Get Started in Five Steps",
+    introduction: "",
+    steps: [
+      {
+        text: "Tell us about your property, security needs and preferred start date.",
+      },
+      {
+        text: "We assess your risks, coverage requirements and operational constraints.",
+      },
+      {
+        text: "Receive a written proposal with staffing, responsibilities and pricing.",
+      },
+      {
+        text: "We select, brief and deploy qualified personnel against approved post orders.",
+      },
+      {
+        text: "Our supervisors and SOC monitor performance and coordinate ongoing service.",
+      },
+    ],
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "Do you provide armed and unarmed guards?",
+        paragraphs: [
+          "Yes. We offer Level II unarmed and Level III commissioned officers according to assignment requirements.",
+        ],
+      },
+      {
+        question: "Can I arrange 24-hour or short-term coverage?",
+        paragraphs: [
+          "Yes, subject to staffing availability. We can plan continuous, overnight, seasonal, project-based or emergency coverage.",
+        ],
+      },
+      {
+        question: "Do you serve remote Far West Texas locations?",
+        paragraphs: [
+          "Yes, assignments in the six listed counties are evaluated for staffing, travel and logistical requirements.",
+        ],
+      },
+      {
+        question:
+          "Can you protect warehouses and international logistics businesses?",
+        paragraphs: [
+          "Yes. We can tailor gatehouse, vehicle access, patrol and incident reporting responsibilities to your facility.",
+        ],
+      },
+      {
+        question: "Can I request emergency fire watch?",
+        paragraphs: [
+          "Yes. Contact us with the property location, system impairment, required hours and applicable site instructions.",
+        ],
+      },
+      {
+        question: "Can government agencies contract with Deltacon?",
+        paragraphs: [
+          "Yes. We welcome eligible direct contracting and subcontracting opportunities subject to procurement requirements.",
+        ],
+      },
+      {
+        question: "Can I view officer activity and reports?",
+        paragraphs: [
+          "Authorized clients can receive access to relevant DeltaGuard reports and security activity as agreed.",
+        ],
+      },
+      {
+        question: "Do you provide security at Fort Bliss?",
+        paragraphs: [
+          "We welcome eligible opportunities, subject to award, authorization and installation access requirements.",
+        ],
+      },
+      {
+        question: "Where is your El Paso office?",
+        paragraphs: [
+          "1756 Onizuka Dr., El Paso, TX 79936. Call 915-701-5123 to discuss your service needs.",
+        ],
+      },
+    ],
+  },
+  finalCallToAction: {
+    title: "Request a Customized Security Proposal",
+    subtitle:
+      "Protect your property. Protect your people. Protect your operations.",
+    paragraphs: [],
+    heading: "Deltacon Security Group",
+    officeLabel: "El Paso Office",
+    closingLine: "Trusted to be there… when it matters.",
+  },
+};
+
 /** Every location page, headquarters first (the order the hub lists them). */
-export const locations: Location[] = [houstonSugarLand, dallasFortWorth];
+export const locations: Location[] = [
+  houstonSugarLand,
+  dallasFortWorth,
+  elPasoFarWestTexas,
+];
 
 /** Finds a location by its slug, or by a slug it had before (see previousLocationSlugs). */
 export function findLocationBySlug(slug: string): Location | undefined {

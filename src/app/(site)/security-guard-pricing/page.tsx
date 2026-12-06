@@ -59,34 +59,37 @@ export default function SecurityGuardPricingPage() {
             title="Estimated rates by location"
           />
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {locations.map((location) => {
-              const priceRange = describePriceRange(location.pricing.rates);
-              return (
-                <li key={location.slug}>
-                  <Link
-                    href={`/locations/${location.slug}#pricing`}
-                    className="group flex h-full flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8"
-                  >
-                    <span className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.25em] text-gold-700 uppercase">
-                      <MapPin aria-hidden="true" className="size-4" />
-                      {location.office.name}
-                    </span>
-                    <span className="text-2xl font-bold text-navy-900 uppercase">
-                      {location.name}
-                    </span>
-                    {priceRange && (
-                      <span className="text-muted-foreground">
-                        Estimated {priceRange} for common assignments
+            {/* Only locations that publish a rate table. */}
+            {locations
+              .filter((location) => location.pricing.rates.length > 0)
+              .map((location) => {
+                const priceRange = describePriceRange(location.pricing.rates);
+                return (
+                  <li key={location.slug}>
+                    <Link
+                      href={`/locations/${location.slug}#pricing`}
+                      className="group flex h-full flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8"
+                    >
+                      <span className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.25em] text-gold-700 uppercase">
+                        <MapPin aria-hidden="true" className="size-4" />
+                        {location.office.name}
                       </span>
-                    )}
-                    <span className="mt-auto inline-flex items-center gap-2 font-semibold text-gold-700 group-hover:text-navy-900">
-                      See the {location.name} rate table
-                      <ArrowRight aria-hidden="true" className="size-4" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+                      <span className="text-2xl font-bold text-navy-900 uppercase">
+                        {location.name}
+                      </span>
+                      {priceRange && (
+                        <span className="text-muted-foreground">
+                          Estimated {priceRange} for common assignments
+                        </span>
+                      )}
+                      <span className="mt-auto inline-flex items-center gap-2 font-semibold text-gold-700 group-hover:text-navy-900">
+                        See the {location.name} rate table
+                        <ArrowRight aria-hidden="true" className="size-4" />
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
           </ul>
         </div>
       </section>

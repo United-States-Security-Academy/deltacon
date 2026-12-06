@@ -25,7 +25,7 @@ export default function LocationsPage() {
       />
 
       <section aria-label="Our locations" className="bg-paper section-spacing">
-        <ul className="page-container grid grid-cols-1 gap-6 md:grid-cols-2">
+        <ul className="page-container grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {locations.map((location) => (
             <li key={location.slug}>
               <article

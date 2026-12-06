@@ -27,6 +27,7 @@ import {
 
 const dallasFortWorth = findLocationBySlug("dallas-fort-worth-metro")!;
 const houstonSugarLand = findLocationBySlug("houston-metro-area")!;
+const elPaso = findLocationBySlug("el-paso-far-west-texas")!;
 
 const existingPaths = new Set([
   ...services.map((service) => `/services/${service.slug}`),
@@ -34,14 +35,19 @@ const existingPaths = new Set([
   "/government-contracting",
   "/security-guard-pricing",
   "/training-advantage",
+  "/services",
 ]);
 
 describe("location pages", () => {
-  it("has both locations, headquarters first", () => {
+  it("has every location, headquarters first", () => {
     expect(locations.map((location) => location.slug)).toEqual([
       "houston-metro-area",
       "dallas-fort-worth-metro",
+      "el-paso-far-west-texas",
     ]);
+    expect(elPaso.isHeadquarters).toBe(false);
+    expect(elPaso.office.phoneInternational).toBe("+19157015123");
+    expect(elPaso.office.postalCode).toBe("79936");
     expect(houstonSugarLand.isHeadquarters).toBe(true);
     expect(dallasFortWorth.isHeadquarters).toBe(false);
     expect(dallasFortWorth.office.phoneInternational).toBe("+18178252872");
@@ -56,6 +62,9 @@ describe("location pages", () => {
     expect(houstonSugarLand.search.title).toBe(
       "Security Guard Services Houston & Sugar Land | Deltacon",
     );
+    expect(elPaso.search.title).toBe(
+      "Security Guard Services El Paso, TX | Deltacon Security",
+    );
   });
 
   it("never mentions a single $30/hour rate", () => {
@@ -63,8 +72,14 @@ describe("location pages", () => {
     expect(allText).not.toMatch(/\$30(\.00)?\s*(per|\/)/);
   });
 
+  it("keeps the El Paso rates off the page until they are approved", () => {
+    // The source document marks them "for management approval".
+    expect(elPaso.pricing.rates).toEqual([]);
+    expect(describePriceRange(elPaso.pricing.rates)).toBeNull();
+  });
+
   it("shows the published rate ranges", () => {
-    for (const location of locations) {
+    for (const location of [houstonSugarLand, dallasFortWorth]) {
       expect(
         location.pricing.rates.map((rate) => [rate.service, formatRate(rate)]),
       ).toEqual([
@@ -126,6 +141,7 @@ describe("location pages", () => {
         location.government.link.href,
         location.pricing.link.href,
         location.training.link.href,
+        ...(location.services.link ? [location.services.link.href] : []),
       ];
       for (const href of links) expect(existingPaths).toContain(href);
     }
@@ -252,8 +268,9 @@ describe("location structured data", () => {
   });
 
   it.each([
-    ["Houston", houstonSugarLand, 15, 43],
+    ["Houston", houstonSugarLand, 15, 45],
     ["Dallas–Fort Worth", dallasFortWorth, 13, 40],
+    ["El Paso", elPaso, 6, 15],
   ])(
     "lists the %s places served once each, with no county suffixes",
     (_name, location, countyCount, cityCount) => {

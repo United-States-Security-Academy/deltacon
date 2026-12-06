@@ -126,6 +126,40 @@ test("the Dallas–Fort Worth page is complete and well structured", async ({
   );
 });
 
+test("the El Paso & Far West Texas page is complete", async ({ page }) => {
+  await page.goto("/locations/el-paso-far-west-texas");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Professional Security Guard Services in El Paso, Texas",
+  );
+  await expect(page).toHaveTitle(
+    "Security Guard Services El Paso, TX | Deltacon Security",
+  );
+
+  // Rates stay off the page until management approves them.
+  await expect(page.locator("#pricing table")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "The DeltaGuard Advantage" }),
+  ).toBeVisible();
+  await expect(page.locator("details")).toHaveCount(9);
+  await expect(
+    page.locator('main a[href="tel:+19157015123"]').first(),
+  ).toBeVisible();
+
+  const structuredDataTypes = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((scripts) =>
+      scripts.flatMap((script) =>
+        [JSON.parse(script.textContent ?? "null")]
+          .flat()
+          .map((block: { "@type": string }) => block["@type"]),
+      ),
+    );
+  expect(structuredDataTypes).toEqual(
+    expect.arrayContaining(["LocalBusiness", "FAQPage", "BreadcrumbList"]),
+  );
+});
+
 test("the Houston & Sugar Land headquarters page is complete", async ({
   page,
 }) => {
@@ -163,7 +197,7 @@ test("the Houston & Sugar Land headquarters page is complete", async ({
   await searchBox.fill("katy");
   await expect(
     page.getByRole("heading", { name: /Cities & towns/ }),
-  ).toHaveText(/2 of 43/);
+  ).toHaveText(/2 of 45/);
   await searchBox.fill("Nowhere Town");
   await expect(page.getByRole("status")).toContainText("No match");
 
@@ -302,6 +336,12 @@ test("Training, Locations and Blog & Media open their own menus", async ({
       "/locations/dallas-fort-worth-metro",
       "Security Guard Services in Dallas–Fort Worth Metro, TX",
     ],
+    [
+      "Locations",
+      "El Paso & Far West Texas",
+      "/locations/el-paso-far-west-texas",
+      "Professional Security Guard Services in El Paso, Texas",
+    ],
   ] as const) {
     const menuButton = mainNavigation.getByRole("button", {
       name: `Show ${menuName} menu`,
@@ -433,6 +473,7 @@ test.describe("on a phone", () => {
       "/about",
       "/locations",
       "/locations/dallas-fort-worth-metro",
+      "/locations/el-paso-far-west-texas",
       "/locations/houston-metro-area",
       "/security-guard-pricing",
       "/training-advantage",

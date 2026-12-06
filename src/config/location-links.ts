@@ -14,6 +14,10 @@ export const locationNavigationLinks: NavigationLink[] = [
     label: "Dallas–Fort Worth Metro",
     href: "/locations/dallas-fort-worth-metro",
   },
+  {
+    label: "El Paso & Far West Texas",
+    href: "/locations/el-paso-far-west-texas",
+  },
 ];
 
 /**
