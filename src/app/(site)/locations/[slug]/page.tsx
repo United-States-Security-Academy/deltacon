@@ -173,7 +173,11 @@ export default async function LocationPage({
       (topic) => topic.paragraphs.length > 0 || Boolean(topic.list?.length),
     ) ?? [];
   // A page without approved rates shows its pricing text without a table.
-  const hasRateTable = pricing.rates.length > 0;
+  const hasRateTable = Boolean(pricing?.rates.length);
+  // Section backgrounds alternate white / paper. When an optional section is
+  // left out, the next ones switch so two paper sections never touch.
+  const servicesOnPaper = !pricing;
+  const gettingStartedOnPaper = !(whyChoose && !awards);
 
   return (
     <>
@@ -194,6 +198,9 @@ export default async function LocationPage({
               {hero.tagline}
             </p>
             <p>{hero.introduction}</p>
+            {hero.additionalParagraphs?.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         }
         breadcrumbs={[
@@ -314,157 +321,167 @@ export default async function LocationPage({
       </section>
 
       {/* 3. Pricing: local rate table; the full breakdown is on /security-guard-pricing */}
-      <section
-        id="pricing"
-        aria-labelledby="pricing-heading"
-        className="scroll-mt-24 bg-paper section-spacing"
-      >
-        <div className="page-container flex flex-col gap-10">
-          <SectionHeading
-            id="pricing-heading"
-            eyebrow="Pricing"
-            title={pricing.title}
-          />
-          <div
-            className={
-              hasRateTable
-                ? "grid grid-cols-1 items-start gap-10 lg:grid-cols-2"
-                : "grid max-w-4xl grid-cols-1 items-start gap-10"
-            }
-          >
-            <div className="flex flex-col gap-5">
-              {hasRateTable && (
-                <h3 className="text-2xl font-bold text-navy-900 uppercase">
-                  {pricing.ratesTitle}
-                </h3>
-              )}
-              {pricing.summary.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-lg leading-relaxed text-muted-foreground"
-                >
-                  {paragraph}
-                </p>
-              ))}
-              <Link
-                href={pricing.link.href}
-                className="inline-flex items-center gap-2 self-start rounded-lg border border-gold-500/50 bg-white px-4 py-3 font-semibold text-navy-900 shadow-sm transition-colors hover:border-gold-500 hover:text-gold-700"
-              >
-                <Receipt aria-hidden="true" className="size-5 text-gold-600" />
-                {pricing.link.label}
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </div>
-            {hasRateTable && (
-              <div className="flex flex-col gap-3">
-                <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
-                  <table className="w-full text-left">
-                    <caption className="bg-navy-900 px-5 py-4 text-left font-heading text-base font-bold tracking-wide text-white">
-                      {pricing.ratesTableCaption}
-                    </caption>
-                    <thead>
-                      <tr className="border-b-2 border-gold-500 text-sm text-navy-900">
-                        <th scope="col" className="px-5 py-3 font-semibold">
-                          Security Service
-                        </th>
-                        <th
-                          scope="col"
-                          className="px-5 py-3 text-right font-semibold"
-                        >
-                          Estimated Hourly Billing Rate
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border">
-                      {pricing.rates.map((rate) => (
-                        <tr key={rate.service}>
-                          <th
-                            scope="row"
-                            className="px-5 py-3.5 font-medium text-navy-900"
-                          >
-                            {rate.service}
-                            {rate.detail && (
-                              <span className="block text-sm font-normal text-muted-foreground">
-                                {rate.detail}
-                              </span>
-                            )}
-                          </th>
-                          {rate.minimumPerHour === null ? (
-                            <td className="px-5 py-3.5 text-right">
-                              <Link
-                                href={requestProposalHref(location)}
-                                className="font-heading text-lg font-bold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700"
-                              >
-                                Request a Custom Quote
-                              </Link>
-                            </td>
-                          ) : (
-                            <td className="px-5 py-3.5 text-right font-heading text-xl font-bold whitespace-nowrap text-gold-700">
-                              {formatRate(rate)}
-                            </td>
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p
-                  role="note"
-                  className="rounded-lg border-l-4 border-navy-700 bg-white px-4 py-3 text-sm font-medium text-navy-900"
-                >
-                  {pricing.disclaimer}
-                </p>
-              </div>
-            )}
-          </div>
-          {pricing.proposal && (
-            <div className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-              <div className="flex max-w-3xl flex-col gap-3">
-                <h3 className="text-2xl font-bold text-navy-900 uppercase">
-                  {pricing.proposal.title}
-                </h3>
-                {pricing.proposal.paragraphs.map((paragraph) => (
+      {pricing && (
+        <section
+          id="pricing"
+          aria-labelledby="pricing-heading"
+          className="scroll-mt-24 bg-paper section-spacing"
+        >
+          <div className="page-container flex flex-col gap-10">
+            <SectionHeading
+              id="pricing-heading"
+              eyebrow="Pricing"
+              title={pricing.title}
+            />
+            <div
+              className={
+                hasRateTable
+                  ? "grid grid-cols-1 items-start gap-10 lg:grid-cols-2"
+                  : "grid max-w-4xl grid-cols-1 items-start gap-10"
+              }
+            >
+              <div className="flex flex-col gap-5">
+                {hasRateTable && (
+                  <h3 className="text-2xl font-bold text-navy-900 uppercase">
+                    {pricing.ratesTitle}
+                  </h3>
+                )}
+                {pricing.summary.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="leading-relaxed text-muted-foreground"
+                    className="text-lg leading-relaxed text-muted-foreground"
                   >
                     {paragraph}
                   </p>
                 ))}
-                <p className="font-semibold text-navy-900">
-                  {pricing.proposal.callPrompt}{" "}
-                  <PhoneLink location={location} />
-                  {office.email && (
-                    <>
-                      {" · "}
-                      <a
-                        href={`mailto:${office.email}`}
-                        className="underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
-                      >
-                        {office.email}
-                      </a>
-                    </>
-                  )}
-                </p>
-              </div>
-              <Button
-                asChild
-                variant="accent"
-                size="xl"
-                className={`${wrappingButtonClassName} shrink-0 self-start lg:self-center`}
-              >
-                <Link href={requestProposalHref(location)}>
-                  {hero.primaryCallToAction}
-                  <ArrowRight aria-hidden="true" />
+                <Link
+                  href={pricing.link.href}
+                  className="inline-flex items-center gap-2 self-start rounded-lg border border-gold-500/50 bg-white px-4 py-3 font-semibold text-navy-900 shadow-sm transition-colors hover:border-gold-500 hover:text-gold-700"
+                >
+                  <Receipt
+                    aria-hidden="true"
+                    className="size-5 text-gold-600"
+                  />
+                  {pricing.link.label}
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
-              </Button>
+              </div>
+              {hasRateTable && (
+                <div className="flex flex-col gap-3">
+                  <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                    <table className="w-full text-left">
+                      <caption className="bg-navy-900 px-5 py-4 text-left font-heading text-base font-bold tracking-wide text-white">
+                        {pricing.ratesTableCaption}
+                      </caption>
+                      <thead>
+                        <tr className="border-b-2 border-gold-500 text-sm text-navy-900">
+                          <th scope="col" className="px-5 py-3 font-semibold">
+                            Security Service
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-5 py-3 text-right font-semibold"
+                          >
+                            Estimated Hourly Billing Rate
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {pricing.rates.map((rate) => (
+                          <tr key={rate.service}>
+                            <th
+                              scope="row"
+                              className="px-5 py-3.5 font-medium text-navy-900"
+                            >
+                              {rate.service}
+                              {rate.detail && (
+                                <span className="block text-sm font-normal text-muted-foreground">
+                                  {rate.detail}
+                                </span>
+                              )}
+                            </th>
+                            {rate.minimumPerHour === null ? (
+                              <td className="px-5 py-3.5 text-right">
+                                <Link
+                                  href={requestProposalHref(location)}
+                                  className="font-heading text-lg font-bold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700"
+                                >
+                                  Request a Custom Quote
+                                </Link>
+                              </td>
+                            ) : (
+                              <td className="px-5 py-3.5 text-right font-heading text-xl font-bold whitespace-nowrap text-gold-700">
+                                {formatRate(rate)}
+                              </td>
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p
+                    role="note"
+                    className="rounded-lg border-l-4 border-navy-700 bg-white px-4 py-3 text-sm font-medium text-navy-900"
+                  >
+                    {pricing.disclaimer}
+                  </p>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </section>
+            {pricing.proposal && (
+              <div className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+                <div className="flex max-w-3xl flex-col gap-3">
+                  <h3 className="text-2xl font-bold text-navy-900 uppercase">
+                    {pricing.proposal.title}
+                  </h3>
+                  {pricing.proposal.paragraphs.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="leading-relaxed text-muted-foreground"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  <p className="font-semibold text-navy-900">
+                    {pricing.proposal.callPrompt}{" "}
+                    <PhoneLink location={location} />
+                    {office.email && (
+                      <>
+                        {" · "}
+                        <a
+                          href={`mailto:${office.email}`}
+                          className="underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
+                        >
+                          {office.email}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </div>
+                <Button
+                  asChild
+                  variant="accent"
+                  size="xl"
+                  className={`${wrappingButtonClassName} shrink-0 self-start lg:self-center`}
+                >
+                  <Link href={requestProposalHref(location)}>
+                    {hero.primaryCallToAction}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
-      {/* 4. Services (white, so it alternates with Pricing above) */}
-      <section aria-labelledby="services-heading" className="section-spacing">
+      {/* 4. Services (white, so it alternates with Pricing above; paper when there's no Pricing) */}
+      <section
+        aria-labelledby="services-heading"
+        className={
+          servicesOnPaper ? "bg-paper section-spacing" : "section-spacing"
+        }
+      >
         <div className="page-container flex flex-col gap-10">
           <SectionHeading
             id="services-heading"
@@ -476,7 +493,11 @@ export default async function LocationPage({
             {services.sections.map((service) => (
               <article
                 key={service.title}
-                className="flex flex-col gap-4 rounded-xl border border-border bg-paper p-6 sm:p-8"
+                className={
+                  servicesOnPaper
+                    ? "flex flex-col gap-4 rounded-xl bg-white p-6 shadow-sm sm:p-8"
+                    : "flex flex-col gap-4 rounded-xl border border-border bg-paper p-6 sm:p-8"
+                }
               >
                 <h3 className="text-xl font-bold text-navy-900 uppercase sm:text-2xl">
                   {service.title}
@@ -689,6 +710,7 @@ export default async function LocationPage({
                     </p>
                   ))}
                   {topic.list && <CheckList items={topic.list} />}
+                  <RelatedLinks links={topic.links} />
                 </article>
               ))}
             </div>
@@ -705,71 +727,76 @@ export default async function LocationPage({
       )}
 
       {/* 7. Government */}
-      <section
-        aria-labelledby="government-heading"
-        className="bg-navy-950 security-pattern section-spacing text-white"
-      >
-        <div className="page-container grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <p className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.3em] text-gold-400 uppercase">
-              <Landmark aria-hidden="true" className="size-4" />
-              Public sector
-            </p>
-            <h2
-              id="government-heading"
-              className="text-3xl font-bold uppercase sm:text-4xl"
-            >
-              {government.title}
-            </h2>
-            {[...government.introduction, ...government.paragraphs].map(
-              (paragraph) => (
-                <p key={paragraph} className="leading-relaxed text-navy-100">
-                  {paragraph}
-                </p>
-              ),
-            )}
-            {government.email && (
-              <p className="flex items-center gap-2">
-                <Mail aria-hidden="true" className="size-4 text-gold-400" />
-                <span className="text-navy-100">
-                  For government contracting inquiries:
-                </span>
-                <a
-                  href={`mailto:${government.email}`}
-                  className="font-semibold break-all hover:text-gold-300"
-                >
-                  {government.email}
-                </a>
+      {government && (
+        <section
+          aria-labelledby="government-heading"
+          className="bg-navy-950 security-pattern section-spacing text-white"
+        >
+          <div className="page-container grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+            <div className="flex flex-col gap-5">
+              <p className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.3em] text-gold-400 uppercase">
+                <Landmark aria-hidden="true" className="size-4" />
+                Public sector
               </p>
-            )}
-            <Button
-              asChild
-              variant="accent"
-              size="xl"
-              className={`${wrappingButtonClassName} self-start`}
-            >
-              <Link href={government.link.href}>
-                {government.link.label}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
+              <h2
+                id="government-heading"
+                className="text-3xl font-bold uppercase sm:text-4xl"
+              >
+                {government.title}
+              </h2>
+              {[...government.introduction, ...government.paragraphs].map(
+                (paragraph) => (
+                  <p key={paragraph} className="leading-relaxed text-navy-100">
+                    {paragraph}
+                  </p>
+                ),
+              )}
+              {government.email && (
+                <p className="flex items-center gap-2">
+                  <Mail aria-hidden="true" className="size-4 text-gold-400" />
+                  <span className="text-navy-100">
+                    For government contracting inquiries:
+                  </span>
+                  <a
+                    href={`mailto:${government.email}`}
+                    className="font-semibold break-all hover:text-gold-300"
+                  >
+                    {government.email}
+                  </a>
+                </p>
+              )}
+              <Button
+                asChild
+                variant="accent"
+                size="xl"
+                className={`${wrappingButtonClassName} self-start`}
+              >
+                <Link href={government.link.href}>
+                  {government.link.label}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+            <div className="flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8">
+              <p className="font-semibold">{government.listIntroduction}</p>
+              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {government.list.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-navy-100"
+                  >
+                    <Check
+                      aria-hidden="true"
+                      className="mt-1 size-4 shrink-0 text-gold-400"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8">
-            <p className="font-semibold">{government.listIntroduction}</p>
-            <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {government.list.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-navy-100">
-                  <Check
-                    aria-hidden="true"
-                    className="mt-1 size-4 shrink-0 text-gold-400"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 8. Areas served and the office */}
       <section aria-labelledby="areas-heading" className="section-spacing">
@@ -951,10 +978,17 @@ export default async function LocationPage({
                   <h3 className="font-heading text-lg font-bold text-navy-900">
                     {reason.title}
                   </h3>
-                  <p className="text-muted-foreground">{reason.text}</p>
+                  {reason.text && (
+                    <p className="text-muted-foreground">{reason.text}</p>
+                  )}
                 </li>
               ))}
             </ol>
+            {whyChoose.closing && (
+              <p className="max-w-4xl rounded-lg border-l-4 border-gold-500 bg-white px-5 py-4 text-lg leading-relaxed text-navy-900">
+                {whyChoose.closing}
+              </p>
+            )}
           </div>
         </section>
       )}
@@ -990,7 +1024,9 @@ export default async function LocationPage({
       {/* 9. Getting started */}
       <section
         aria-labelledby="getting-started-heading"
-        className="bg-paper section-spacing"
+        className={
+          gettingStartedOnPaper ? "bg-paper section-spacing" : "section-spacing"
+        }
       >
         <div className="page-container flex flex-col gap-10">
           <SectionHeading
@@ -999,11 +1035,21 @@ export default async function LocationPage({
             title={gettingStarted.title}
             description={gettingStarted.introduction}
           />
-          <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <ol
+            className={
+              gettingStarted.steps.length === 5
+                ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5"
+                : "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+            }
+          >
             {gettingStarted.steps.map((step, index) => (
               <li
                 key={step.text}
-                className="flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm"
+                className={
+                  gettingStartedOnPaper
+                    ? "flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm"
+                    : "flex flex-col gap-3 rounded-xl bg-paper p-6"
+                }
               >
                 <span className="font-heading text-sm font-semibold tracking-[0.2em] text-gold-700 uppercase">
                   Step {index + 1}
@@ -1029,7 +1075,12 @@ export default async function LocationPage({
       </section>
 
       {/* 10. FAQ */}
-      <section aria-labelledby="faq-heading" className="section-spacing">
+      <section
+        aria-labelledby="faq-heading"
+        className={
+          gettingStartedOnPaper ? "section-spacing" : "bg-paper section-spacing"
+        }
+      >
         <div className="page-container flex flex-col gap-8">
           <SectionHeading id="faq-heading" eyebrow="FAQ" title={faq.title} />
           <div className="flex max-w-4xl flex-col gap-3">
@@ -1119,7 +1170,7 @@ export default async function LocationPage({
                   General inquiries: {office.email}
                 </a>
               )}
-              {government.email && (
+              {government?.email && (
                 <a
                   href={`mailto:${government.email}`}
                   className="flex items-center gap-2 break-all text-navy-900 hover:text-gold-700"

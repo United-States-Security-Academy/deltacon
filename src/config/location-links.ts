@@ -18,6 +18,10 @@ export const locationNavigationLinks: NavigationLink[] = [
     label: "El Paso & Far West Texas",
     href: "/locations/el-paso-far-west-texas",
   },
+  {
+    label: "Austin & Central Texas",
+    href: "/locations/austin-central-texas",
+  },
 ];
 
 /**

@@ -28,6 +28,7 @@ import {
 const dallasFortWorth = findLocationBySlug("dallas-fort-worth-metro")!;
 const houstonSugarLand = findLocationBySlug("houston-metro-area")!;
 const elPaso = findLocationBySlug("el-paso-far-west-texas")!;
+const austin = findLocationBySlug("austin-central-texas")!;
 
 const existingPaths = new Set([
   ...services.map((service) => `/services/${service.slug}`),
@@ -36,6 +37,9 @@ const existingPaths = new Set([
   "/security-guard-pricing",
   "/training-advantage",
   "/services",
+  "/consulting",
+  "/staffing",
+  "/custodial-services",
 ]);
 
 describe("location pages", () => {
@@ -44,7 +48,11 @@ describe("location pages", () => {
       "houston-metro-area",
       "dallas-fort-worth-metro",
       "el-paso-far-west-texas",
+      "austin-central-texas",
     ]);
+    expect(austin.isHeadquarters).toBe(false);
+    expect(austin.office.phoneInternational).toBe("+18322720511");
+    expect(austin.office.postalCode).toBe("78735");
     expect(elPaso.isHeadquarters).toBe(false);
     expect(elPaso.office.phoneInternational).toBe("+19157015123");
     expect(elPaso.office.postalCode).toBe("79936");
@@ -65,6 +73,9 @@ describe("location pages", () => {
     expect(elPaso.search.title).toBe(
       "Security Guard Services El Paso, TX | Deltacon Security",
     );
+    expect(austin.search.title).toBe(
+      "Austin Security Guard Services | Deltacon Security Group",
+    );
   });
 
   it("never mentions a single $30/hour rate", () => {
@@ -74,14 +85,21 @@ describe("location pages", () => {
 
   it("keeps the El Paso rates off the page until they are approved", () => {
     // The source document marks them "for management approval".
-    expect(elPaso.pricing.rates).toEqual([]);
-    expect(describePriceRange(elPaso.pricing.rates)).toBeNull();
+    expect(elPaso.pricing!.rates).toEqual([]);
+    expect(describePriceRange(elPaso.pricing!.rates)).toBeNull();
+  });
+
+  it("leaves out the sections the Austin copy does not have", () => {
+    // No pricing or government section in the source document.
+    expect(austin.pricing).toBeUndefined();
+    expect(austin.government).toBeUndefined();
+    expect(buildLocationBusinessData(austin)).not.toHaveProperty("priceRange");
   });
 
   it("shows the published rate ranges", () => {
     for (const location of [houstonSugarLand, dallasFortWorth]) {
       expect(
-        location.pricing.rates.map((rate) => [rate.service, formatRate(rate)]),
+        location.pricing!.rates.map((rate) => [rate.service, formatRate(rate)]),
       ).toEqual([
         ["Unarmed Security Officer – Level II", "$28–$35"],
         ["Armed Security Officer – Level III", "$35–$45"],
@@ -92,7 +110,7 @@ describe("location pages", () => {
         ["Off-Duty Law Enforcement", "$85–$125"],
         ["Specialized Security Assignments", "Custom Quote"],
       ]);
-      expect(describePriceRange(location.pricing.rates)).toBe(
+      expect(describePriceRange(location.pricing!.rates)).toBe(
         "$28–$125 per hour",
       );
     }
@@ -104,7 +122,7 @@ describe("location pages", () => {
         item.question.startsWith("How much does a security guard"),
       )!
       .paragraphs.join(" ");
-    for (const rate of dallasFortWorth.pricing.rates) {
+    for (const rate of dallasFortWorth.pricing!.rates) {
       expect(dallasAnswer).toContain(rate.service);
       if (rate.minimumPerHour !== null) {
         expect(dallasAnswer).toContain(formatRate(rate));
@@ -138,9 +156,12 @@ describe("location pages", () => {
         ...location.industries.sections.flatMap((section) =>
           (section.links ?? []).map((link) => link.href),
         ),
-        location.government.link.href,
-        location.pricing.link.href,
+        ...(location.government ? [location.government.link.href] : []),
+        ...(location.pricing ? [location.pricing.link.href] : []),
         location.training.link.href,
+        ...(location.regionalFocus?.topics ?? []).flatMap((topic) =>
+          (topic.links ?? []).map((link) => link.href),
+        ),
         ...(location.services.link ? [location.services.link.href] : []),
       ];
       for (const href of links) expect(existingPaths).toContain(href);
@@ -165,7 +186,9 @@ describe("location pages", () => {
 
   it("keeps the shared pricing and training detail off the location pages", () => {
     for (const location of locations) {
-      expect(location.pricing.link.href).toBe("/security-guard-pricing");
+      if (location.pricing) {
+        expect(location.pricing.link.href).toBe("/security-guard-pricing");
+      }
       expect(location.training.link.href).toBe("/training-advantage");
     }
     expect(pricingGuide.costCategories).toHaveLength(8);
@@ -219,6 +242,7 @@ describe("Locations menu", () => {
       "/locations",
       "/locations/houston-metro-area",
       "/locations/dallas-fort-worth-metro",
+      "/locations/austin-central-texas",
     ]) {
       expect(isNavigationItemActive(path, locationsItem)).toBe(true);
     }
@@ -271,6 +295,7 @@ describe("location structured data", () => {
     ["Houston", houstonSugarLand, 15, 45],
     ["Dallas–Fort Worth", dallasFortWorth, 13, 40],
     ["El Paso", elPaso, 6, 15],
+    ["Austin", austin, 5, 22],
   ])(
     "lists the %s places served once each, with no county suffixes",
     (_name, location, countyCount, cityCount) => {

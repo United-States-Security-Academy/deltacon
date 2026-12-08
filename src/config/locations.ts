@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 
+import austinDowntownSkylineImage from "@/assets/locations/austin-downtown-skyline.jpg";
+import texasStateCapitolImage from "@/assets/locations/texas-state-capitol-austin.jpg";
 import armedSecurityOfficersImage from "@/assets/services/armed-security-officers.jpg";
 import emergencyRapidResponseImage from "@/assets/services/emergency-rapid-response.jpg";
 import firewatchImage from "@/assets/services/fire-watch.jpg";
@@ -113,6 +115,8 @@ export type Location = {
     heading: string;
     tagline: string;
     introduction: string;
+    /** Paragraphs after the introduction, if the copy has more than one. */
+    additionalParagraphs?: string[];
     primaryCallToAction: string;
     secondaryCallToAction: string;
     /**
@@ -156,11 +160,18 @@ export type Location = {
   regionalFocus?: {
     title: string;
     introduction?: string[];
-    topics: { title: string; paragraphs: string[]; list?: string[] }[];
+    topics: {
+      title: string;
+      paragraphs: string[];
+      list?: string[];
+      /** Matching pages on this site. */
+      links?: LocationLink[];
+    }[];
     /** A note under the topics. */
     closing?: string;
   };
-  pricing: {
+  /** Left out when the copy has no pricing section (no section is shown). */
+  pricing?: {
     title: string;
     /** Short local summary above the table. */
     summary: string[];
@@ -172,7 +183,8 @@ export type Location = {
     /** The full cost breakdown (/security-guard-pricing). */
     link: LocationLink;
   };
-  government: {
+  /** Left out when the copy has no government section (no section is shown). */
+  government?: {
     title: string;
     introduction: string[];
     listIntroduction: string;
@@ -201,7 +213,10 @@ export type Location = {
   whyChoose?: {
     title: string;
     introduction: string[];
-    reasons: TitledText[];
+    /** A reason may be a title only. */
+    reasons: { title: string; text?: string }[];
+    /** A note under the reasons. */
+    closing?: string;
   };
   awards?: {
     title: string;
@@ -2319,11 +2334,597 @@ const elPasoFarWestTexas: Location = {
   },
 };
 
+// --- Austin & Central Texas -------------------------------------------------
+//
+// Copy: "Security Guard Services in Austin & Central Texas" landing page copy,
+// plus the "Landing page Austin TX" SEO sheet (page name, slug, meta title,
+// H1, calls to action, internal links and the two photos). The SEO sheet wins
+// where they differ. The copy has no pricing or government section, so the
+// page shows neither.
+
+const austinCentralTexas: Location = {
+  slug: "austin-central-texas",
+  name: "Austin & Central Texas",
+  isHeadquarters: false,
+  businessName: "Deltacon Security Group – Austin",
+  requestFormSiteLocation: "Austin, TX",
+  search: {
+    title: "Austin Security Guard Services | Deltacon Security Group",
+    description:
+      "Veteran-owned, Texas DPS-licensed armed and unarmed security guards, mobile patrol, executive protection and fire watch in Austin and Central Texas. Call 832-272-0511.",
+  },
+  hubSummary:
+    "Deltacon Security Group provides professional armed and unarmed security guard services, mobile patrol, executive protection, fire watch and emergency response throughout Austin and the surrounding Central Texas region.",
+  office: {
+    name: "Austin Office",
+    streetAddress: "6705 W. Highway 290, Suite 607",
+    city: "Austin",
+    stateCode: "TX",
+    postalCode: "78735",
+    phoneDisplay: "832-272-0511",
+    phoneInternational: "+18322720511",
+    email: companyDetails.email,
+    // TODO(site owner): Austin office hours, e.g. "Mon–Fri 8 a.m.–5 p.m.".
+    hours: null,
+    // TODO(site owner): Austin office map coordinates (latitude/longitude).
+    // Not guessed: wrong coordinates hurt local search.
+    coordinates: null,
+  },
+  showClientNames: false,
+  hero: {
+    heading: "Security Guard Services in Austin & Central Texas",
+    tagline: "Veteran-Owned | Texas DPS Licensed | 24/7 Operations Support",
+    introduction:
+      "Deltacon Security Group provides professional armed and unarmed security guard services, mobile patrol, executive protection, fire watch and emergency response throughout Austin and the surrounding Central Texas region. Whether you manage a government facility, a technology campus, a hospital, a construction site or a gated residential community, we build security programs around the way your property actually operates, not a one-size-fits-all post order.",
+    additionalParagraphs: [
+      "Our officers are trained, licensed and supervised, and backed by a 24/7 Dispatch and Operations Command Center and technology that gives you real-time visibility into what is happening on your site. The result is security that is accountable, responsive and dependable, day and night.",
+    ],
+    primaryCallToAction: "Request a Security Proposal",
+    secondaryCallToAction: "Call 832-272-0511",
+    placesServed: {
+      counties: ["Travis", "Williamson", "Hays", "Bastrop", "Caldwell"],
+      citiesAndTowns: [
+        "Austin",
+        "Round Rock",
+        "Georgetown",
+        "Cedar Park",
+        "Leander",
+        "Pflugerville",
+        "Hutto",
+        "Taylor",
+        "Liberty Hill",
+        "Bee Cave",
+        "Lakeway",
+        "West Lake Hills",
+        "Rollingwood",
+        "Sunset Valley",
+        "Dripping Springs",
+        "Buda",
+        "Kyle",
+        "San Marcos",
+        "Manor",
+        "Elgin",
+        "Bastrop",
+        "Lockhart",
+      ],
+    },
+  },
+  partner: {
+    title: "Why Austin Businesses Need a Security Partner They Can Count On",
+    leadParagraphs: [
+      "Austin is one of the fastest-growing metropolitan areas in the country. Rapid development, expanding technology and manufacturing operations, a large government presence, a busy event calendar and thousands of new residential and commercial properties all bring new security demands. Property managers, facility directors, HOA boards and business owners need more than a person standing at a post. They need a security provider that shows up on time, documents its work, communicates clearly and responds quickly when something goes wrong.",
+    ],
+    paragraphs: [
+      "That is the standard Deltacon holds itself to. As a veteran-owned company, we bring military discipline, attention to detail and a service mindset to every assignment, from a single officer at a front desk to a multi-location, 24/7 security program.",
+    ],
+    photo: {
+      image: austinDowntownSkylineImage,
+      altText:
+        "Downtown Austin skyline at dusk above Lady Bird Lake, with the Texas State Capitol dome among the towers",
+    },
+  },
+  services: {
+    title: "Comprehensive Security Services in Austin, TX",
+    introduction:
+      "Every property has different risks, hours and expectations. Deltacon offers a full range of security services so you can choose the right level of protection and adjust it as your needs change.",
+    sections: [
+      {
+        title: "Unarmed Security Guard Services",
+        paragraphs: [
+          "Licensed Level II security officers provide a professional, visible security presence for your property. Typical duties include access control and visitor check-in, front-desk and lobby security, patrol of buildings and grounds, opening and closing procedures, parking lot monitoring, alarm response and detailed daily activity and incident reporting. Unarmed officers are an effective deterrent and an excellent fit for offices, apartment communities, schools, retail centers, healthcare facilities and many other environments where a strong presence and quick escalation are the priority.",
+        ],
+        links: [
+          {
+            label: "Unarmed security officers",
+            href: "/services/unarmed-security-officers",
+          },
+        ],
+      },
+      {
+        title: "Armed Security Guard Services",
+        paragraphs: [
+          "For assignments that call for enhanced protection, Deltacon provides licensed Level III commissioned security officers. Armed officers are commonly requested for high-value assets, financial institutions, critical infrastructure, late-night or high-risk locations, cash handling operations and sites with a history of serious incidents. Every armed assignment is reviewed with the client to make sure the post orders, use-of-force expectations and coverage plan match the risk profile of the site.",
+        ],
+        links: [
+          {
+            label: "Armed security officers",
+            href: "/services/armed-security-officers",
+          },
+        ],
+      },
+      {
+        title: "Executive and Personal Protection",
+        paragraphs: [
+          "Our Level IV Personal Protection Officers provide discreet, professional protective services for executives, public officials, VIPs and private individuals. Services can include protection at the workplace and residence, escort and movement support, event and travel coverage, advance planning and situational awareness for high-profile meetings and appearances.",
+        ],
+        links: [
+          {
+            label: "Personal protection",
+            href: "/services/personal-protection",
+          },
+        ],
+      },
+      {
+        title: "Mobile Security Patrol",
+        paragraphs: [
+          "Not every property needs a full-time guard. Our dedicated and intermittent vehicle and foot patrols give commercial, industrial and residential properties visible deterrence and regular verification at a fraction of the cost of a stationary post. Patrol officers check doors, gates, perimeters and parking areas, look for signs of trespassing, vandalism or unsafe conditions, and document each visit so you can see exactly when and where the property was checked.",
+        ],
+        links: [{ label: "Mobile patrol", href: "/services/mobile-patrol" }],
+      },
+      {
+        title: "Fire Watch Security Services",
+        paragraphs: [
+          "When a fire alarm, sprinkler or other fire protection system is out of service, or when construction work creates added fire risk, a trained fire watch is often required. Deltacon provides fire watch officers for construction projects, building system outages, special events and emergency assignments. Officers conduct and document regular walk-throughs, watch for fire hazards and know how to notify emergency services and building management immediately. Both scheduled and emergency fire watch coverage are available.",
+        ],
+        links: [
+          {
+            label: "Fire Watch Security Services",
+            href: "/services/fire-watch",
+          },
+        ],
+      },
+      {
+        title: "Emergency and Rapid Response Security",
+        paragraphs: [
+          "Sometimes you need security today, not next week. A labor dispute, a break-in, storm damage, a vacated building or a sudden increase in risk can all require immediate coverage. Our 24/7 Dispatch and Operations Command Center allows us to support short-notice deployments and respond quickly to urgent requests across the Austin area.",
+        ],
+        links: [
+          {
+            label: "Emergency & rapid response",
+            href: "/services/emergency-rapid-response",
+          },
+        ],
+      },
+      {
+        title: "Off-Duty Law Enforcement Services",
+        paragraphs: [
+          "For specialized protective assignments, Deltacon can coordinate qualified off-duty peace officers, subject to availability and authorization. This option can add a high level of visibility and authority to events, facilities and situations that call for it.",
+        ],
+        links: [
+          {
+            label: "Off-Duty Law Enforcement Services",
+            href: "/services/off-duty-police",
+          },
+        ],
+      },
+      {
+        title: "Detention and Correctional Security Services",
+        paragraphs: [
+          "Deltacon provides security personnel to support authorized detention and correctional facility operations, helping agencies and facility operators maintain safe, orderly and well-documented environments.",
+        ],
+        links: [
+          {
+            label: "Detention & correctional security",
+            href: "/services/detention-correctional-security",
+          },
+        ],
+      },
+      {
+        title: "Special Event Security",
+        paragraphs: [
+          "From festivals and sporting events to corporate functions, grand openings and private celebrations, event security requires planning and people who stay calm in a crowd. Our event staffing includes crowd management, access control, credential and ticket verification, perimeter and parking support, VIP and backstage protection and coordination with venue management and local authorities.",
+        ],
+        // No dedicated event security page exists yet.
+      },
+    ],
+    link: {
+      label: "Professional Security Guard Services",
+      href: "/services",
+    },
+  },
+  training: {
+    title: "Two In-House Security Training Academies",
+    summary: [
+      "Deltacon provides in-house security training through the United States Security Academy and Deltacon Tactical Academy, so officers are prepared before they step onto your site.",
+    ],
+    link: trainingAdvantageLink,
+  },
+  industries: {
+    title: "Industries and Institutions We Serve",
+    introduction: [
+      "Security needs look very different from one industry to the next. Deltacon tailors officer training, uniforms, post orders and reporting to the environment you operate in.",
+    ],
+    sections: [
+      {
+        title: "Government and Public Sector Facilities",
+        paragraphs: [
+          "As a veteran-owned security company, Deltacon is positioned to support federal, state, county and municipal government agencies, administrative offices, courthouses, public institutions and critical infrastructure facilities. Government clients expect strict compliance, professionalism and thorough documentation, and our officers and management team are experienced in meeting those requirements.",
+        ],
+        links: [
+          {
+            label: "Government contracting",
+            href: "/government-contracting",
+          },
+        ],
+      },
+      {
+        title: "Technology, Semiconductors and Advanced Manufacturing",
+        paragraphs: [
+          "Austin's technology sector depends on protecting intellectual property, equipment and people. We provide facility protection, perimeter patrols, access control and asset protection for technology companies, semiconductor manufacturing facilities, automotive plants, research institutions and corporate campuses, including sites that operate around the clock.",
+        ],
+        // No dedicated technology or manufacturing industry page exists yet.
+      },
+      {
+        title: "Data Centers and Critical Infrastructure",
+        paragraphs: [
+          "For data centers, telecommunications facilities, utility providers and other critical infrastructure, uptime and access control are everything. Our security programs provide controlled entry, continuous coverage, documented patrols and prompt incident reporting so that sensitive systems stay protected.",
+        ],
+        links: [
+          { label: "Data center security", href: "/industries/data-centers" },
+          {
+            label: "Critical infrastructure security",
+            href: "/industries/critical-infrastructure",
+          },
+        ],
+      },
+      {
+        title: "Hospitals and Healthcare Facilities",
+        paragraphs: [
+          "Healthcare environments demand security officers who can be both firm and compassionate. We help hospitals, clinics and medical campuses maintain a safe environment for patients, employees and visitors through professional security personnel, de-escalation, visitor management, parking lot patrol and emergency response support.",
+        ],
+        links: [
+          { label: "Healthcare security", href: "/industries/healthcare" },
+        ],
+      },
+      {
+        title: "Educational Institutions and Corporate Campuses",
+        paragraphs: [
+          "We support universities, colleges, school districts, research institutions and corporate campuses with customized security programs, facility patrols, access management and special-event coverage. Our approach is to keep campuses welcoming and open while still giving administrators control over who comes and goes.",
+        ],
+        links: [
+          {
+            label: "Educational & corporate campus security",
+            href: "/industries/educational-corporate-campus",
+          },
+        ],
+      },
+      {
+        title: "Gated Communities, HOAs and Residential Properties",
+        paragraphs: [
+          "Our residential security services include gate attendants, visitor verification, neighborhood patrols, concierge security and property protection for homeowners associations, luxury communities, apartment complexes and condominium developments. Residents get peace of mind, and boards get clear reporting on what is happening in their community.",
+        ],
+        links: [
+          {
+            label: "Residential security",
+            href: "/industries/gated-multi-unit-residential",
+          },
+        ],
+      },
+      {
+        title: "Commercial Real Estate and Financial Institutions",
+        paragraphs: [
+          "We provide professional security officers for office buildings, high-rise properties, banks, business parks and commercial developments, helping property managers protect tenants, employees and visitors while preserving a professional building image.",
+        ],
+        links: [
+          {
+            label: "Commercial real estate security",
+            href: "/industries/commercial-real-estate",
+          },
+          {
+            label: "Financial institution security",
+            href: "/industries/financial-institutions",
+          },
+        ],
+      },
+      {
+        title: "Construction and Industrial Facilities",
+        paragraphs: [
+          "Construction sites are frequent targets for theft, trespassing and vandalism, especially after hours. Our construction site security services help deter unauthorized access while protecting equipment, materials and infrastructure projects. Scheduled and emergency fire watch coverage is also available to help projects stay compliant and on schedule.",
+        ],
+        links: [
+          {
+            label: "Construction site security",
+            href: "/industries/construction",
+          },
+          { label: "Fire watch", href: "/services/fire-watch" },
+        ],
+      },
+      {
+        title: "Retail, Hospitality, Sports and Entertainment",
+        paragraphs: [
+          "From retail shopping centers, hotels and resorts to stadiums, festivals and entertainment venues, Deltacon provides visible security presence, crowd management, loss prevention support and event security staffing that helps guests feel safe and welcome.",
+        ],
+        links: [
+          { label: "Retail security", href: "/industries/retail" },
+          {
+            label: "Hospitality security",
+            href: "/industries/hospitality-tourism",
+          },
+        ],
+      },
+      {
+        title: "Transportation, Warehousing and Logistics",
+        paragraphs: [
+          "We support transportation facilities, distribution centers, warehouses and logistics operations with gate security, access control, vehicle patrol and asset protection, helping keep cargo, vehicles and personnel safe.",
+        ],
+        links: [
+          {
+            label: "Warehousing & storage security",
+            href: "/industries/warehousing-storage",
+          },
+        ],
+      },
+      {
+        title: "Places of Worship and Community Organizations",
+        paragraphs: [
+          "We provide tailored protective services for religious institutions, nonprofit organizations, community centers and special gatherings, with officers who understand the importance of balancing security with a welcoming atmosphere.",
+        ],
+        // No dedicated places of worship page exists yet.
+      },
+    ],
+  },
+  regionalFocus: {
+    title: "More Than a Security Guard Company",
+    introduction: [
+      "Deltacon offers integrated solutions that support the broader operational needs of businesses and government institutions, so you can rely on one trusted partner instead of managing several vendors.",
+    ],
+    topics: [
+      {
+        title: "Government Contracting Solutions",
+        paragraphs: [
+          "Support for agencies and prime contractors seeking a qualified, certified security and services partner.",
+        ],
+        links: [
+          {
+            label: "Government contracting",
+            href: "/government-contracting",
+          },
+        ],
+      },
+      {
+        title: "Physical Security Consulting and Risk Assessments",
+        paragraphs: [
+          "An expert review of your property, procedures and vulnerabilities, with practical recommendations to reduce risk.",
+        ],
+        links: [{ label: "Consulting", href: "/consulting" }],
+      },
+      {
+        title: "Temporary and Permanent Staffing",
+        paragraphs: [
+          "Qualified personnel to fill short-term needs or build long-term teams.",
+        ],
+        links: [{ label: "Staffing", href: "/staffing" }],
+      },
+      {
+        title: "Emergency and Special-Event Staffing",
+        paragraphs: [
+          "Fast, flexible staffing for urgent situations and large events.",
+        ],
+        links: [{ label: "Staffing", href: "/staffing" }],
+      },
+      {
+        title: "Custodial and Janitorial Services",
+        paragraphs: [
+          "Professional facility care that complements your on-site security presence.",
+        ],
+        links: [{ label: "Custodial services", href: "/custodial-services" }],
+      },
+      {
+        title: "Customized On-Site Security Training",
+        paragraphs: [
+          "Training delivered at your location by the Deltacon Mobile Training Team, tailored to your facility and your people.",
+        ],
+        links: [
+          {
+            label: "Mobile Training Team",
+            href: "/services/mobile-training-team",
+          },
+        ],
+      },
+    ],
+  },
+  areas: {
+    title: "Serving Greater Austin and Central Texas",
+    introduction:
+      "Our Austin office is strategically located to support businesses, government agencies, institutions and residential communities throughout the Austin–Round Rock–San Marcos metropolitan area. Whether your property is in the urban core, a growing suburb or a rural corner of the region, we can staff it, patrol it and respond to it.",
+    cityGroups: [
+      {
+        name: null,
+        cities: [
+          "Austin",
+          "Round Rock",
+          "Georgetown",
+          "Cedar Park",
+          "Leander",
+          "Pflugerville",
+          "Hutto",
+          "Taylor",
+          "Liberty Hill",
+          "Bee Cave",
+          "Lakeway",
+          "West Lake Hills",
+          "Rollingwood",
+          "Sunset Valley",
+          "Dripping Springs",
+          "Buda",
+          "Kyle",
+          "San Marcos",
+          "Manor",
+          "Elgin",
+          "Bastrop",
+          "Lockhart",
+        ],
+        suffix: "and surrounding communities",
+      },
+    ],
+    paragraphs: [
+      "Counties we serve: Travis County, Williamson County, Hays County, Bastrop County and Caldwell County.",
+      "Don't see your city listed? Call us at 832-272-0511. We regularly evaluate assignments across Central Texas.",
+    ],
+    officeTitle: "Austin & Central Texas Office",
+    photo: {
+      image: texasStateCapitolImage,
+      altText:
+        "The Texas State Capitol in Austin, seen from the tree-lined walkway leading to its dome",
+    },
+  },
+  whyChoose: {
+    title: "Why Choose Deltacon Security Group in Austin?",
+    introduction: [],
+    reasons: [
+      {
+        title: "Veteran-founded and service-disabled veteran-owned business",
+        text: "Our leadership brings the discipline, integrity and mission focus of military service to every client relationship.",
+      },
+      {
+        title:
+          "SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB)",
+      },
+      { title: "Texas VetHUB-certified business" },
+      {
+        title: "Texas DPS-licensed and insured security company",
+        text: `License # ${companyDetails.securityLicenseNumber}`,
+      },
+      { title: "Experienced government and commercial security contractor" },
+      {
+        title: "24/7 Dispatch and Operations Command Center",
+        text: "For scheduling, supervision, emergency response and client communication.",
+      },
+      {
+        title: "In-house security training",
+        text: "Through the United States Security Academy and Deltacon Tactical Academy, so officers are prepared before they step onto your site.",
+      },
+      {
+        title: "DeltaGuard security workforce management technology",
+        text: "For GPS-enabled patrol verification, incident reporting, officer accountability and client visibility.",
+      },
+      {
+        title:
+          "Eight-time consecutive U.S. Department of Labor HIRE Vets Medallion Award recipient",
+      },
+      { title: "2026 Inc. 5000 honoree" },
+    ],
+    closing:
+      "Our combination of experienced security personnel, professional training, technology and operational oversight enables us to deliver accountable, responsive and dependable security services.",
+  },
+  gettingStarted: {
+    title: "How Our Security Programs Work",
+    introduction: "",
+    steps: [
+      {
+        title: "Consultation",
+        text: "Tell us about your property, hours, concerns and budget. We listen first.",
+      },
+      {
+        title: "Site assessment",
+        text: "We evaluate your facility, access points, risks and current procedures, on site when appropriate.",
+      },
+      {
+        title: "Customized proposal",
+        text: "You receive a clear security plan covering the right mix of officers, patrols, hours, licensing level, post orders and reporting.",
+      },
+      {
+        title: "Officer selection and onboarding",
+        text: "We assign qualified, trained and licensed officers and brief them on your site-specific requirements.",
+      },
+      {
+        title: "Ongoing supervision and reporting",
+        text: "Our Operations Command Center and DeltaGuard technology support supervision, patrol verification and incident reporting, and we stay in regular contact with you.",
+      },
+      {
+        title: "Continuous improvement",
+        text: "We review performance with you and adjust staffing, schedules and procedures as your needs evolve.",
+      },
+    ],
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question:
+          "What is the difference between armed and unarmed security guards?",
+        paragraphs: [
+          "Unarmed officers (Texas Level II) provide a professional presence, access control, patrol and reporting. Armed officers (Texas Level III commissioned) are licensed to carry a firearm and are typically assigned to higher-risk sites or assets. We will help you decide which level fits your property.",
+        ],
+      },
+      {
+        question: "Are Deltacon security officers licensed in Texas?",
+        paragraphs: [
+          `Yes. Deltacon Security Group is licensed by the Texas Department of Public Safety (License # ${companyDetails.securityLicenseNumber}), and our officers hold the appropriate Texas licensing for their assignments.`,
+        ],
+      },
+      {
+        question: "Can you provide security on short notice?",
+        paragraphs: [
+          "Often, yes. Our 24/7 Dispatch and Operations Command Center supports emergency and rapid-response deployments. Call 832-272-0511 to discuss your situation.",
+        ],
+      },
+      {
+        question: "Do you offer fire watch in Austin?",
+        paragraphs: [
+          "Yes. We provide trained fire watch officers for construction projects, fire protection system outages and emergency assignments, with scheduled and emergency coverage available.",
+        ],
+      },
+      {
+        question:
+          "Can I hire a single security guard, or do I need a full-time contract?",
+        paragraphs: [
+          "We can support everything from one officer or a single event to continuous 24/7 coverage and multi-location programs.",
+        ],
+      },
+      {
+        question: "What areas around Austin do you cover?",
+        paragraphs: [
+          "We serve Travis, Williamson, Hays, Bastrop and Caldwell counties, including Austin, Round Rock, Georgetown, Cedar Park, Leander, Pflugerville, Hutto, Taylor, Liberty Hill, Bee Cave, Lakeway, Dripping Springs, Buda, Kyle, San Marcos, Manor, Elgin, Bastrop, Lockhart and surrounding communities.",
+        ],
+      },
+      {
+        question: "How can I see what my officers are doing?",
+        paragraphs: [
+          "Our DeltaGuard technology provides GPS-enabled patrol verification, incident reporting and officer accountability, giving clients visibility into the work being performed on their property.",
+        ],
+      },
+      {
+        question: "Do you work with government agencies?",
+        paragraphs: [
+          "Yes. As an SBA-certified SDVOSB and Texas VetHUB-certified business with government contracting experience, Deltacon is positioned to support federal, state, county and municipal agencies.",
+        ],
+      },
+      {
+        question: "How do I get a quote?",
+        paragraphs: [
+          `Call 832-272-0511, email ${companyDetails.email} or use the proposal request form on this page. We will follow up to understand your needs and prepare a customized proposal.`,
+        ],
+      },
+    ],
+  },
+  finalCallToAction: {
+    title: "Request a Security Guard Quote in Austin, Texas",
+    paragraphs: [
+      "Whether you need one security officer, continuous 24/7 facility protection, an emergency fire watch assignment or a comprehensive multi-location security program, Deltacon Security Group is ready to support your organization. Tell us what you are protecting and when you need coverage to begin, and we will put together a proposal built around your property, your people and your budget.",
+    ],
+    heading: "Deltacon Security Group",
+    officeLabel: "Austin & Central Texas Office",
+    closingLine: "Trusted to be there… when it matters.",
+  },
+};
+
 /** Every location page, headquarters first (the order the hub lists them). */
 export const locations: Location[] = [
   houstonSugarLand,
   dallasFortWorth,
   elPasoFarWestTexas,
+  austinCentralTexas,
 ];
 
 /** Finds a location by its slug, or by a slug it had before (see previousLocationSlugs). */

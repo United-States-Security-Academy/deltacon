@@ -61,9 +61,13 @@ export default function SecurityGuardPricingPage() {
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Only locations that publish a rate table. */}
             {locations
-              .filter((location) => location.pricing.rates.length > 0)
-              .map((location) => {
-                const priceRange = describePriceRange(location.pricing.rates);
+              .flatMap((location) =>
+                location.pricing && location.pricing.rates.length > 0
+                  ? [{ location, rates: location.pricing.rates }]
+                  : [],
+              )
+              .map(({ location, rates }) => {
+                const priceRange = describePriceRange(rates);
                 return (
                   <li key={location.slug}>
                     <Link

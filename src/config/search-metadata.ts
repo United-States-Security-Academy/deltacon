@@ -84,7 +84,7 @@ export const searchMetadataByPath: Record<string, SearchMetadata> = {
   "/locations": {
     title: "Security Guard Locations in Texas",
     description:
-      "Find the Deltacon Security Group office that serves your area: our Sugar Land, Texas headquarters and our Dallas and El Paso offices.",
+      "Find the Deltacon Security Group office that serves your area: our Sugar Land, Texas headquarters and our Dallas, El Paso and Austin offices.",
   },
   "/government-contracting": {
     title: "Government Contracting Security & Staffing Services",

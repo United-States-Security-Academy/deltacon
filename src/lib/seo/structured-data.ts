@@ -155,7 +155,7 @@ export function buildCourseData(course: {
 export function buildLocationBusinessData(location: Location) {
   const pageUrl = canonicalUrl(`/locations/${location.slug}`);
   const { office } = location;
-  const priceRange = describePriceRange(location.pricing.rates);
+  const priceRange = describePriceRange(location.pricing?.rates ?? []);
   const texas = { "@type": "State", name: companyDetails.location.region };
   const identity = location.isHeadquarters
     ? {

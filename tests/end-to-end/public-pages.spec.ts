@@ -126,6 +126,37 @@ test("the Dallas–Fort Worth page is complete and well structured", async ({
   );
 });
 
+test("the Austin & Central Texas page is complete", async ({ page }) => {
+  await page.goto("/locations/austin-central-texas");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Security Guard Services in Austin & Central Texas",
+  );
+  await expect(page).toHaveTitle(
+    "Austin Security Guard Services | Deltacon Security Group",
+  );
+  // The copy has no pricing or government section.
+  await expect(page.locator("#pricing")).toHaveCount(0);
+  await expect(page.locator("#government-heading")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "More Than a Security Guard Company" }),
+  ).toBeVisible();
+  await expect(page.locator("details")).toHaveCount(9);
+  await expect(
+    page.locator('main a[href="tel:+18322720511"]').first(),
+  ).toBeVisible();
+
+  await page
+    .getByRole("link", { name: "Request a Security Proposal" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(
+    /\/request-service\?location=austin-central-texas$/,
+  );
+  await expect(page.getByLabel("Security Service Location")).toHaveValue(
+    "Austin, TX",
+  );
+});
+
 test("the El Paso & Far West Texas page is complete", async ({ page }) => {
   await page.goto("/locations/el-paso-far-west-texas");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
@@ -342,6 +373,12 @@ test("Training, Locations and Blog & Media open their own menus", async ({
       "/locations/el-paso-far-west-texas",
       "Professional Security Guard Services in El Paso, Texas",
     ],
+    [
+      "Locations",
+      "Austin & Central Texas",
+      "/locations/austin-central-texas",
+      "Security Guard Services in Austin & Central Texas",
+    ],
   ] as const) {
     const menuButton = mainNavigation.getByRole("button", {
       name: `Show ${menuName} menu`,
@@ -474,6 +511,7 @@ test.describe("on a phone", () => {
       "/locations",
       "/locations/dallas-fort-worth-metro",
       "/locations/el-paso-far-west-texas",
+      "/locations/austin-central-texas",
       "/locations/houston-metro-area",
       "/security-guard-pricing",
       "/training-advantage",
