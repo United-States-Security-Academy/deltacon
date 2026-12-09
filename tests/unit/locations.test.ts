@@ -51,8 +51,8 @@ describe("location pages", () => {
       "austin-central-texas",
     ]);
     expect(austin.isHeadquarters).toBe(false);
-    expect(austin.office.phoneInternational).toBe("+18322720511");
-    expect(austin.office.postalCode).toBe("78735");
+    expect(austin.office.phoneInternational).toBe("+15129064918");
+    expect(austin.office.postalCode).toBe("78723");
     expect(elPaso.isHeadquarters).toBe(false);
     expect(elPaso.office.phoneInternational).toBe("+19157015123");
     expect(elPaso.office.postalCode).toBe("79936");

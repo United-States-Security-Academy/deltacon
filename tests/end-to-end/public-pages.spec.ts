@@ -142,7 +142,7 @@ test("the Austin & Central Texas page is complete", async ({ page }) => {
   ).toBeVisible();
   await expect(page.locator("details")).toHaveCount(9);
   await expect(
-    page.locator('main a[href="tel:+18322720511"]').first(),
+    page.locator('main a[href="tel:+15129064918"]').first(),
   ).toBeVisible();
 
   await page

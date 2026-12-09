@@ -2351,18 +2351,18 @@ const austinCentralTexas: Location = {
   search: {
     title: "Austin Security Guard Services | Deltacon Security Group",
     description:
-      "Veteran-owned, Texas DPS-licensed armed and unarmed security guards, mobile patrol, executive protection and fire watch in Austin and Central Texas. Call 832-272-0511.",
+      "Veteran-owned, Texas DPS-licensed armed and unarmed security guards, mobile patrol, executive protection and fire watch in Austin and Central Texas. Call 512-906-4918.",
   },
   hubSummary:
     "Deltacon Security Group provides professional armed and unarmed security guard services, mobile patrol, executive protection, fire watch and emergency response throughout Austin and the surrounding Central Texas region.",
   office: {
     name: "Austin Office",
-    streetAddress: "6705 W. Highway 290, Suite 607",
+    streetAddress: "1106 Clayton Lane, Ste 500W",
     city: "Austin",
     stateCode: "TX",
-    postalCode: "78735",
-    phoneDisplay: "832-272-0511",
-    phoneInternational: "+18322720511",
+    postalCode: "78723",
+    phoneDisplay: "512-906-4918",
+    phoneInternational: "+15129064918",
     email: companyDetails.email,
     // TODO(site owner): Austin office hours, e.g. "Mon–Fri 8 a.m.–5 p.m.".
     hours: null,
@@ -2380,7 +2380,7 @@ const austinCentralTexas: Location = {
       "Our officers are trained, licensed and supervised, and backed by a 24/7 Dispatch and Operations Command Center and technology that gives you real-time visibility into what is happening on your site. The result is security that is accountable, responsive and dependable, day and night.",
     ],
     primaryCallToAction: "Request a Security Proposal",
-    secondaryCallToAction: "Call 832-272-0511",
+    secondaryCallToAction: "Call 512-906-4918",
     placesServed: {
       counties: ["Travis", "Williamson", "Hays", "Bastrop", "Caldwell"],
       citiesAndTowns: [
@@ -2769,7 +2769,7 @@ const austinCentralTexas: Location = {
     ],
     paragraphs: [
       "Counties we serve: Travis County, Williamson County, Hays County, Bastrop County and Caldwell County.",
-      "Don't see your city listed? Call us at 832-272-0511. We regularly evaluate assignments across Central Texas.",
+      "Don't see your city listed? Call us at 512-906-4918. We regularly evaluate assignments across Central Texas.",
     ],
     officeTitle: "Austin & Central Texas Office",
     photo: {
@@ -2866,7 +2866,7 @@ const austinCentralTexas: Location = {
       {
         question: "Can you provide security on short notice?",
         paragraphs: [
-          "Often, yes. Our 24/7 Dispatch and Operations Command Center supports emergency and rapid-response deployments. Call 832-272-0511 to discuss your situation.",
+          "Often, yes. Our 24/7 Dispatch and Operations Command Center supports emergency and rapid-response deployments. Call 512-906-4918 to discuss your situation.",
         ],
       },
       {
@@ -2903,7 +2903,7 @@ const austinCentralTexas: Location = {
       {
         question: "How do I get a quote?",
         paragraphs: [
-          `Call 832-272-0511, email ${companyDetails.email} or use the proposal request form on this page. We will follow up to understand your needs and prepare a customized proposal.`,
+          `Call 512-906-4918, email ${companyDetails.email} or use the proposal request form on this page. We will follow up to understand your needs and prepare a customized proposal.`,
         ],
       },
     ],
