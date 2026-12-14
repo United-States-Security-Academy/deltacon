@@ -67,7 +67,7 @@ export default function TrainingPage() {
       <TrainingAcademySection academy={securityAcademy}>
         <div
           id="licensing-pathway"
-          className="flex scroll-mt-24 flex-col gap-6 rounded-lg bg-paper p-6 sm:p-8"
+          className="flex scroll-mt-24 xl:scroll-mt-36 flex-col gap-6 rounded-lg bg-paper p-6 sm:p-8"
         >
           <div className="flex max-w-3xl flex-col gap-3">
             <p className="font-heading text-sm font-semibold tracking-[0.3em] text-gold-700 uppercase">
@@ -180,7 +180,7 @@ export default function TrainingPage() {
       <section
         id="training-enquiry"
         aria-labelledby="training-enquiry-heading"
-        className="scroll-mt-24 section-spacing"
+        className="scroll-mt-24 xl:scroll-mt-36 section-spacing"
       >
         <div className="page-container grid gap-10 lg:grid-cols-[2fr_3fr]">
           <SectionHeading

@@ -203,7 +203,7 @@ export default async function TrainingCourseDetailPage({
       <section
         id="course-enquiry"
         aria-labelledby="course-enquiry-heading"
-        className="scroll-mt-24 bg-paper section-spacing"
+        className="scroll-mt-24 xl:scroll-mt-36 bg-paper section-spacing"
       >
         <div className="page-container grid gap-10 lg:grid-cols-[2fr_3fr]">
           <div className="flex flex-col gap-3">

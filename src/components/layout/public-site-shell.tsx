@@ -9,7 +9,7 @@ import {
 import { getPublicContactDetails } from "@/server/queries/site-settings";
 
 /**
- * Contact bar, sticky navigation and footer around public pages. Used only by
+ * Sticky navigation and footer around public pages. Used only by
  * the public layout; the public 404 page renders inside that layout.
  */
 export async function PublicSiteShell({ children }: { children: ReactNode }) {
@@ -18,11 +18,7 @@ export async function PublicSiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <SkipToContentLink />
-      <SiteHeader
-        email={contactDetails.email}
-        phoneDisplay={contactDetails.phoneDisplay}
-        phoneInternational={contactDetails.phoneInternational}
-      />
+      <SiteHeader />
       <main id={mainContentId} tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>

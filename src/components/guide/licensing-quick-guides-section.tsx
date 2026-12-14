@@ -179,7 +179,7 @@ export function LicensingQuickGuidesSection() {
     <section
       id="quick-guides"
       aria-labelledby="quick-guides-heading"
-      className="scroll-mt-24 section-spacing"
+      className="scroll-mt-24 xl:scroll-mt-36 section-spacing"
     >
       <div className="page-container flex flex-col gap-8">
         <div className="flex max-w-3xl flex-col gap-3">

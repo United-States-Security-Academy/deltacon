@@ -284,7 +284,7 @@ export function AssessmentResults({
       <section
         id="email-results"
         aria-labelledby="email-results-heading"
-        className="scroll-mt-28 rounded-xl border border-border bg-paper p-6 sm:p-8"
+        className="scroll-mt-28 xl:scroll-mt-36 rounded-xl border border-border bg-paper p-6 sm:p-8"
       >
         <div className="mb-6 flex flex-col gap-2">
           <h2

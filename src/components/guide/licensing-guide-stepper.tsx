@@ -478,7 +478,7 @@ export function LicensingGuideStepper() {
         onSelectStep={goToStep}
       />
 
-      <div ref={panelArea} className="min-w-0 scroll-mt-28">
+      <div ref={panelArea} className="min-w-0 scroll-mt-28 xl:scroll-mt-36">
         {licensingGuideSteps.map((step, index) => (
           <StepPanel
             key={step.id}

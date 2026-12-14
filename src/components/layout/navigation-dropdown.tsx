@@ -104,7 +104,7 @@ export function NavigationDropdown({
           href={item.href}
           aria-current={currentPath === item.href ? "page" : undefined}
           className={cn(
-            "relative rounded-sm py-2 pr-1 pl-3 text-sm font-medium text-navy-100 transition-colors hover:text-gold-300",
+            "relative rounded-sm py-2 pr-1 pl-3 text-base font-medium text-navy-100 transition-colors hover:text-gold-300",
             "after:absolute after:right-1 after:-bottom-0.5 after:left-3 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold-500 after:transition-transform",
             (isActive || isOpen) && "text-gold-300",
             isActive && "after:scale-x-100",

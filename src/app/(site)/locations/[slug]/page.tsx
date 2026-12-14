@@ -376,7 +376,7 @@ export default async function LocationPage({
         <section
           id="pricing"
           aria-labelledby="pricing-heading"
-          className={`scroll-mt-24 ${sectionBackground("pricing")}`}
+          className={`scroll-mt-24 xl:scroll-mt-36 ${sectionBackground("pricing")}`}
         >
           <div className="page-container flex flex-col gap-10">
             <SectionHeading

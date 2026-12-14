@@ -44,7 +44,7 @@ export function TrainingAcademySection({
     <section
       id={academy.id}
       aria-labelledby={headingId}
-      className={cn("scroll-mt-24 section-spacing", className)}
+      className={cn("scroll-mt-24 xl:scroll-mt-36 section-spacing", className)}
     >
       <div className="page-container flex flex-col gap-12">
         <div className="grid items-center gap-10 lg:grid-cols-2">
