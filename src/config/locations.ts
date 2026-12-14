@@ -113,7 +113,8 @@ export type Location = {
   showClientNames: boolean;
   hero: {
     heading: string;
-    tagline: string;
+    /** A short line under the heading; left out when the copy has none. */
+    tagline?: string;
     introduction: string;
     /** Paragraphs after the introduction, if the copy has more than one. */
     additionalParagraphs?: string[];
@@ -125,7 +126,8 @@ export type Location = {
      */
     placesServed?: { counties: string[]; citiesAndTowns: string[] };
   };
-  partner: {
+  /** Left out when the copy has no such section (no section is shown). */
+  partner?: {
     title: string;
     leadParagraphs: string[];
     paragraphs: string[];
@@ -149,8 +151,11 @@ export type Location = {
     features: TitledText[];
     closing: string[];
   };
-  /** Short local summary; the details are on /training-advantage. */
-  training: { title: string; summary: string[]; link: LocationLink };
+  /**
+   * Short local summary; the details are on /training-advantage. Left out
+   * when the copy has no training section (no section is shown).
+   */
+  training?: { title: string; summary: string[]; link: LocationLink };
   industries: {
     title: string;
     introduction: string[];
@@ -208,7 +213,8 @@ export type Location = {
     callout?: string;
     officeTitle: string;
     officeDescription?: string;
-    photo: LocationPhoto;
+    /** Shown in the office card; left out until there is a suitable photo. */
+    photo?: LocationPhoto;
   };
   whyChoose?: {
     title: string;
@@ -223,14 +229,16 @@ export type Location = {
     introduction: string[];
     items: TitledText[];
   };
-  gettingStarted: {
+  /** Left out when the copy has no such section (no section is shown). */
+  gettingStarted?: {
     title: string;
     /** Shown under the heading; leave empty for none. */
     introduction: string;
     /** A step may be a single sentence, without a title. */
     steps: { title?: string; text: string }[];
   };
-  faq: { title: string; items: LocationFaq[] };
+  /** Left out when the copy has no FAQ (no section and no FAQ data). */
+  faq?: { title: string; items: LocationFaq[] };
   finalCallToAction: {
     title: string;
     subtitle?: string;
@@ -2919,12 +2927,370 @@ const austinCentralTexas: Location = {
   },
 };
 
+// --- Greater San Antonio Metro Area ------------------------------------------
+//
+// Copy: "Greater San Antonio Metro & South Central Texas Coverage Area"
+// (sections 5, 6 and 7: markets, website-ready copy and SEO settings). Its
+// planning sections (extended counties, priority cities, keyword targets)
+// are not on the page. The copy has no partner, training, getting-started or
+// FAQ section and no photos, so the page shows none of them.
+// TODO(site owner): the document asks to verify the communities, service
+// radius and credentials before publishing.
+
+/** "Communities served", in the order of the website-ready copy. */
+const sanAntonioCommunities = [
+  "San Antonio",
+  "New Braunfels",
+  "Schertz",
+  "Cibolo",
+  "Seguin",
+  "Boerne",
+  "Converse",
+  "Universal City",
+  "Live Oak",
+  "Selma",
+  "Helotes",
+  "Alamo Heights",
+  "Leon Valley",
+  "Bulverde",
+  "Fair Oaks Ranch",
+  "Windcrest",
+  "Shavano Park",
+  "Castle Hills",
+  "Hollywood Park",
+  "Garden Ridge",
+  "Canyon Lake",
+  "Castroville",
+  "Hondo",
+  "Devine",
+  "Lytle",
+  "Pleasanton",
+  "Jourdanton",
+  "Poteet",
+  "Floresville",
+  "La Vernia",
+  "Stockdale",
+  "Bandera",
+];
+
+const sanAntonioMetroArea: Location = {
+  slug: "san-antonio-metro-area",
+  name: "Greater San Antonio Metro Area",
+  isHeadquarters: false,
+  businessName: "Deltacon Security Group – San Antonio",
+  requestFormSiteLocation: "San Antonio, TX",
+  search: {
+    title: "San Antonio Security Guard Services | Deltacon Security",
+    description:
+      "Veteran-founded, licensed armed and unarmed security guards, mobile patrol and fire watch services in San Antonio, New Braunfels and South Central Texas.",
+  },
+  hubSummary:
+    "Deltacon Security Group provides professional, reliable and customized security guard and protective services throughout San Antonio, New Braunfels and the surrounding South Central Texas region.",
+  office: {
+    name: "San Antonio Office",
+    streetAddress: "500 Navarro St., 2nd Floor",
+    city: "San Antonio",
+    stateCode: "TX",
+    postalCode: "78205",
+    phoneDisplay: "210-984-1562",
+    phoneInternational: "+12109841562",
+    email: companyDetails.email,
+    // TODO(site owner): San Antonio office hours, e.g. "Mon–Fri 8 a.m.–5 p.m.".
+    hours: null,
+    // TODO(site owner): San Antonio office map coordinates (latitude/longitude).
+    // Not guessed: wrong coordinates hurt local search.
+    coordinates: null,
+  },
+  showClientNames: false,
+  hero: {
+    heading: "Security Guard Services in San Antonio & South Central Texas",
+    introduction:
+      "Deltacon Security Group provides professional, reliable and customized security guard and protective services throughout San Antonio, New Braunfels and the surrounding South Central Texas region.",
+    additionalParagraphs: [
+      "As a veteran-founded, Texas DPS-licensed security services provider and SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB), Deltacon delivers security solutions to government agencies, commercial businesses, healthcare institutions, industrial facilities, educational institutions, residential communities and critical infrastructure.",
+    ],
+    primaryCallToAction: "Request a Customized Security Services Quote",
+    secondaryCallToAction: "Call 210-984-1562",
+    placesServed: {
+      counties: [
+        "Bexar",
+        "Atascosa",
+        "Bandera",
+        "Comal",
+        "Guadalupe",
+        "Kendall",
+        "Medina",
+        "Wilson",
+      ],
+      citiesAndTowns: sanAntonioCommunities,
+    },
+  },
+  services: {
+    title: "Security Services in Greater San Antonio & South Central Texas",
+    introduction:
+      "Supported by its 24/7 Security Operations Center, in-house security training academies and DeltaGuard security workforce management technology, Deltacon aims to deliver accountable, professionally managed and technology-enabled security services.",
+    sections: [
+      {
+        title: "Armed Security Guard Services",
+        paragraphs: [],
+        links: [
+          {
+            label: "Armed security officers",
+            href: "/services/armed-security-officers",
+          },
+        ],
+      },
+      {
+        title: "Unarmed Security Guard Services",
+        paragraphs: [],
+        links: [
+          {
+            label: "Unarmed security officers",
+            href: "/services/unarmed-security-officers",
+          },
+        ],
+      },
+      {
+        title: "Mobile Vehicle and Foot Patrol Services",
+        paragraphs: [],
+        links: [{ label: "Mobile patrol", href: "/services/mobile-patrol" }],
+      },
+      {
+        title: "Fire Watch Security Services",
+        paragraphs: [],
+        links: [{ label: "Fire watch", href: "/services/fire-watch" }],
+      },
+      {
+        title: "Emergency and Disaster Response Security",
+        paragraphs: [],
+        links: [
+          {
+            label: "Emergency & rapid response",
+            href: "/services/emergency-rapid-response",
+          },
+        ],
+      },
+      {
+        title: "Executive Protection and Personal Protection Services",
+        paragraphs: [],
+        links: [
+          {
+            label: "Personal protection",
+            href: "/services/personal-protection",
+          },
+        ],
+      },
+      {
+        title: "Government and Critical Infrastructure Protective Services",
+        paragraphs: [],
+        links: [
+          {
+            label: "Government contracting",
+            href: "/government-contracting",
+          },
+          {
+            label: "Critical infrastructure security",
+            href: "/industries/critical-infrastructure",
+          },
+        ],
+      },
+      {
+        title: "HOA, Gated Community and Gate Attendant Services",
+        paragraphs: [],
+        links: [
+          {
+            label: "Residential security",
+            href: "/industries/gated-multi-unit-residential",
+          },
+        ],
+      },
+      {
+        title: "Construction Site Security",
+        paragraphs: [],
+        links: [
+          {
+            label: "Construction site security",
+            href: "/industries/construction",
+          },
+        ],
+      },
+      {
+        title: "Special Event and Crowd Management Security",
+        paragraphs: [],
+        // No dedicated event security page exists yet.
+      },
+      {
+        title: "Security Consulting and Risk Assessments",
+        paragraphs: [],
+        links: [{ label: "Consulting", href: "/consulting" }],
+      },
+    ],
+    link: { label: "Explore our security services", href: "/services" },
+  },
+  industries: {
+    title: "Industries We Serve",
+    introduction: [],
+    sections: [
+      {
+        title: "Government and Public Institutions",
+        paragraphs: [
+          "Public buildings, municipal facilities and eligible government contracts.",
+        ],
+        links: [
+          {
+            label: "Government contracting",
+            href: "/government-contracting",
+          },
+        ],
+      },
+      {
+        title: "Military and Defense Contractors",
+        paragraphs: [
+          "Commercial security assignments supporting defense-related facilities, subject to contract requirements and access rules.",
+        ],
+        // No dedicated defense industry page exists yet.
+      },
+      {
+        title: "Hospitals and Healthcare",
+        paragraphs: [
+          "Hospitals, clinics, medical offices and healthcare campuses.",
+        ],
+        links: [
+          { label: "Healthcare security", href: "/industries/healthcare" },
+        ],
+      },
+      {
+        title: "Manufacturing and Industrial",
+        paragraphs: [
+          "Factories, production facilities, industrial yards and equipment storage.",
+        ],
+        // No dedicated manufacturing industry page exists yet.
+      },
+      {
+        title: "HOAs and Gated Communities",
+        paragraphs: [
+          "Access control, gate attendant services, patrol and residential community protection.",
+        ],
+        links: [
+          {
+            label: "Residential security",
+            href: "/industries/gated-multi-unit-residential",
+          },
+        ],
+      },
+      {
+        title: "Hotels and Hospitality",
+        paragraphs: ["Hotels, resorts, venues and visitor-facing properties."],
+        links: [
+          {
+            label: "Hospitality security",
+            href: "/industries/hospitality-tourism",
+          },
+        ],
+      },
+      {
+        title: "Warehousing and Logistics",
+        paragraphs: [
+          "Distribution centers, warehouses, loading areas and logistics yards.",
+        ],
+        links: [
+          {
+            label: "Warehousing & storage security",
+            href: "/industries/warehousing-storage",
+          },
+        ],
+      },
+      {
+        title: "Oil, Gas and Energy",
+        paragraphs: [
+          "Energy facilities, field operations and related industrial sites.",
+        ],
+        links: [
+          {
+            label: "Chemical & petrochemical security",
+            href: "/industries/chemical-petrochemical",
+          },
+        ],
+      },
+      {
+        title: "Construction and Real Estate",
+        paragraphs: [
+          "Construction sites, vacant properties, developments and real estate portfolios.",
+        ],
+        links: [
+          {
+            label: "Construction site security",
+            href: "/industries/construction",
+          },
+          {
+            label: "Commercial real estate security",
+            href: "/industries/commercial-real-estate",
+          },
+        ],
+      },
+      {
+        title: "Data Centers and Critical Infrastructure",
+        paragraphs: [
+          "Facilities requiring controlled access, monitoring and specialized protective procedures.",
+        ],
+        links: [
+          { label: "Data center security", href: "/industries/data-centers" },
+          {
+            label: "Critical infrastructure security",
+            href: "/industries/critical-infrastructure",
+          },
+        ],
+      },
+      {
+        title: "Schools, Colleges and Universities",
+        paragraphs: ["Educational campuses and associated facilities."],
+        links: [
+          {
+            label: "Educational campus security",
+            href: "/industries/educational-corporate-campus",
+          },
+        ],
+      },
+      {
+        title: "Retail and Shopping Centers",
+        paragraphs: [
+          "Shopping centers, stores, parking areas and commercial properties.",
+        ],
+        links: [{ label: "Retail security", href: "/industries/retail" }],
+      },
+    ],
+  },
+  areas: {
+    title: "Greater San Antonio Metro & South Central Texas Coverage Area",
+    introduction:
+      "Primary counties served: Bexar, Atascosa, Bandera, Comal, Guadalupe, Kendall, Medina and Wilson counties. Communities served:",
+    cityGroups: [
+      {
+        name: null,
+        cities: sanAntonioCommunities,
+        suffix: "and surrounding communities",
+      },
+    ],
+    paragraphs: [],
+    officeTitle: "Our San Antonio Office",
+    // TODO(site owner): add a photo of the San Antonio office or officers.
+  },
+  finalCallToAction: {
+    title: "Request a Customized Security Services Quote Today",
+    paragraphs: [],
+    heading: "Deltacon Security Group",
+    officeLabel: "San Antonio Office",
+    closingLine: "Trusted to be there… when it matters.",
+  },
+};
+
 /** Every location page, headquarters first (the order the hub lists them). */
 export const locations: Location[] = [
   houstonSugarLand,
   dallasFortWorth,
   elPasoFarWestTexas,
   austinCentralTexas,
+  sanAntonioMetroArea,
 ];
 
 /** Finds a location by its slug, or by a slug it had before (see previousLocationSlugs). */

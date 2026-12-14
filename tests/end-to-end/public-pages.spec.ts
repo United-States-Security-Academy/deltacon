@@ -157,6 +157,31 @@ test("the Austin & Central Texas page is complete", async ({ page }) => {
   );
 });
 
+test("the Greater San Antonio Metro Area page is complete", async ({
+  page,
+}) => {
+  await page.goto("/locations/san-antonio-metro-area");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Security Guard Services in San Antonio & South Central Texas",
+  );
+  await expect(page).toHaveTitle(
+    "San Antonio Security Guard Services | Deltacon Security",
+  );
+  // Only the sections the copy has: no pricing, FAQ or government.
+  await expect(page.locator("#pricing")).toHaveCount(0);
+  await expect(page.locator("details")).toHaveCount(0);
+  await expect(page.locator("#government-heading")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Industries We Serve" }),
+  ).toBeVisible();
+  await expect(
+    page.locator('main a[href="tel:+12109841562"]').first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText("500 Navarro St., 2nd Floor").first(),
+  ).toBeVisible();
+});
+
 test("the El Paso & Far West Texas page is complete", async ({ page }) => {
   await page.goto("/locations/el-paso-far-west-texas");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
@@ -379,6 +404,12 @@ test("Training, Locations and Blog & Media open their own menus", async ({
       "/locations/austin-central-texas",
       "Security Guard Services in Austin & Central Texas",
     ],
+    [
+      "Locations",
+      "Greater San Antonio Metro Area",
+      "/locations/san-antonio-metro-area",
+      "Security Guard Services in San Antonio & South Central Texas",
+    ],
   ] as const) {
     const menuButton = mainNavigation.getByRole("button", {
       name: `Show ${menuName} menu`,
@@ -512,6 +543,7 @@ test.describe("on a phone", () => {
       "/locations/dallas-fort-worth-metro",
       "/locations/el-paso-far-west-texas",
       "/locations/austin-central-texas",
+      "/locations/san-antonio-metro-area",
       "/locations/houston-metro-area",
       "/security-guard-pricing",
       "/training-advantage",

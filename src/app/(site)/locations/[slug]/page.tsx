@@ -128,6 +128,29 @@ function RelatedLinks({ links }: { links?: LocationLink[] }) {
   );
 }
 
+/**
+ * Which light sections get the paper background. After a dark band (the
+ * hero, training or government) the next light section is white and they
+ * alternate from there, skipping sections a page leaves out, so two paper
+ * (or two white) sections never touch.
+ */
+function findSectionsOnPaper(
+  sections: { name: string; isShown: boolean; isDark?: boolean }[],
+): Set<string> {
+  const sectionsOnPaper = new Set<string>();
+  let nextIsPaper = false;
+  for (const section of sections) {
+    if (!section.isShown) continue;
+    if (section.isDark) {
+      nextIsPaper = false;
+      continue;
+    }
+    if (nextIsPaper) sectionsOnPaper.add(section.name);
+    nextIsPaper = !nextIsPaper;
+  }
+  return sectionsOnPaper;
+}
+
 /** The office address as lines, inside an <address>. */
 function OfficeAddress({ location }: { location: Location }) {
   const { office } = location;
@@ -174,17 +197,38 @@ export default async function LocationPage({
     ) ?? [];
   // A page without approved rates shows its pricing text without a table.
   const hasRateTable = Boolean(pricing?.rates.length);
-  // Section backgrounds alternate white / paper. When an optional section is
-  // left out, the next ones switch so two paper sections never touch.
-  const servicesOnPaper = !pricing;
-  const gettingStartedOnPaper = !(whyChoose && !awards);
+  const hasRegionalFocus = Boolean(regionalFocus && regionalTopics.length > 0);
+  const sectionsOnPaper = findSectionsOnPaper([
+    { name: "partner", isShown: Boolean(partner) },
+    { name: "pricing", isShown: Boolean(pricing) },
+    { name: "services", isShown: true },
+    { name: "technology", isShown: Boolean(technology) },
+    { name: "training", isShown: Boolean(training), isDark: true },
+    { name: "industries", isShown: true },
+    { name: "regionalFocus", isShown: hasRegionalFocus },
+    { name: "government", isShown: Boolean(government), isDark: true },
+    { name: "areas", isShown: true },
+    { name: "whyChoose", isShown: Boolean(whyChoose) },
+    { name: "awards", isShown: Boolean(awards) },
+    { name: "gettingStarted", isShown: Boolean(gettingStarted) },
+    { name: "faq", isShown: Boolean(faq) },
+  ]);
+  const sectionBackground = (name: string) =>
+    sectionsOnPaper.has(name) ? "bg-paper section-spacing" : "section-spacing";
+  const servicesOnPaper = sectionsOnPaper.has("services");
+  const industriesOnPaper = sectionsOnPaper.has("industries");
+  const gettingStartedOnPaper = sectionsOnPaper.has("gettingStarted");
+  // Service cards without paragraphs are small, so three fit per row.
+  const servicesAreTitlesOnly = services.sections.every(
+    (service) => service.paragraphs.length === 0 && !service.list,
+  );
 
   return (
     <>
       <StructuredDataScript
         data={[
           buildLocationBusinessData(location),
-          buildFaqPageData(faq.items),
+          ...(faq ? [buildFaqPageData(faq.items)] : []),
         ]}
       />
 
@@ -194,9 +238,11 @@ export default async function LocationPage({
         title={hero.heading}
         introduction={
           <div className="flex flex-col gap-3">
-            <p className="font-heading text-xl font-semibold text-gold-300">
-              {hero.tagline}
-            </p>
+            {hero.tagline && (
+              <p className="font-heading text-xl font-semibold text-gold-300">
+                {hero.tagline}
+              </p>
+            )}
             <p>{hero.introduction}</p>
             {hero.additionalParagraphs?.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -273,59 +319,64 @@ export default async function LocationPage({
       </PageHeader>
 
       {/* 2. Local security partner */}
-      <section aria-labelledby="partner-heading" className="section-spacing">
-        <div className="page-container grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="flex flex-col gap-5">
-            <SectionHeading
-              id="partner-heading"
-              eyebrow={location.name}
-              title={partner.title}
-            />
-            {[...partner.leadParagraphs, ...partner.paragraphs].map(
-              (paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-lg leading-relaxed text-muted-foreground"
-                >
-                  {paragraph}
-                </p>
-              ),
-            )}
-            {partner.list && (
-              <div className="flex flex-col gap-3 rounded-xl border-l-4 border-gold-500 bg-paper p-6">
-                {partner.listIntroduction && (
-                  <p className="font-semibold text-navy-900">
-                    {partner.listIntroduction}
+      {partner && (
+        <section
+          aria-labelledby="partner-heading"
+          className={sectionBackground("partner")}
+        >
+          <div className="page-container grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <div className="flex flex-col gap-5">
+              <SectionHeading
+                id="partner-heading"
+                eyebrow={location.name}
+                title={partner.title}
+              />
+              {[...partner.leadParagraphs, ...partner.paragraphs].map(
+                (paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="text-lg leading-relaxed text-muted-foreground"
+                  >
+                    {paragraph}
                   </p>
-                )}
-                <CheckList items={partner.list} columns={2} />
-              </div>
-            )}
-            {partner.closing && (
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                {partner.closing}
-              </p>
-            )}
+                ),
+              )}
+              {partner.list && (
+                <div className="flex flex-col gap-3 rounded-xl border-l-4 border-gold-500 bg-paper p-6">
+                  {partner.listIntroduction && (
+                    <p className="font-semibold text-navy-900">
+                      {partner.listIntroduction}
+                    </p>
+                  )}
+                  <CheckList items={partner.list} columns={2} />
+                </div>
+              )}
+              {partner.closing && (
+                <p className="text-lg leading-relaxed text-muted-foreground">
+                  {partner.closing}
+                </p>
+              )}
+            </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-navy-900 shadow-lg lg:sticky lg:top-28">
+              <Image
+                src={partner.photo.image}
+                alt={partner.photo.altText}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                placeholder="blur"
+                className="object-cover"
+              />
+            </div>
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-navy-900 shadow-lg lg:sticky lg:top-28">
-            <Image
-              src={partner.photo.image}
-              alt={partner.photo.altText}
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              placeholder="blur"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 3. Pricing: local rate table; the full breakdown is on /security-guard-pricing */}
       {pricing && (
         <section
           id="pricing"
           aria-labelledby="pricing-heading"
-          className="scroll-mt-24 bg-paper section-spacing"
+          className={`scroll-mt-24 ${sectionBackground("pricing")}`}
         >
           <div className="page-container flex flex-col gap-10">
             <SectionHeading
@@ -475,12 +526,10 @@ export default async function LocationPage({
         </section>
       )}
 
-      {/* 4. Services (white, so it alternates with Pricing above; paper when there's no Pricing) */}
+      {/* 4. Services */}
       <section
         aria-labelledby="services-heading"
-        className={
-          servicesOnPaper ? "bg-paper section-spacing" : "section-spacing"
-        }
+        className={sectionBackground("services")}
       >
         <div className="page-container flex flex-col gap-10">
           <SectionHeading
@@ -489,7 +538,13 @@ export default async function LocationPage({
             title={services.title}
             description={services.introduction}
           />
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+          <div
+            className={
+              servicesAreTitlesOnly
+                ? "grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3"
+                : "grid grid-cols-1 items-start gap-6 lg:grid-cols-2"
+            }
+          >
             {services.sections.map((service) => (
               <article
                 key={service.title}
@@ -550,7 +605,7 @@ export default async function LocationPage({
       {technology && (
         <section
           aria-labelledby="technology-heading"
-          className="bg-paper section-spacing"
+          className={sectionBackground("technology")}
         >
           <div className="page-container flex flex-col gap-10">
             <SectionHeading
@@ -589,49 +644,54 @@ export default async function LocationPage({
       )}
 
       {/* 5. Training advantage (summary; details on /training-advantage) */}
-      <section
-        aria-labelledby="training-heading"
-        className="bg-navy-900 security-pattern py-14 text-white lg:py-20"
-      >
-        <div className="page-container grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="flex flex-col gap-4">
-            <p className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.3em] text-gold-400 uppercase">
-              <GraduationCap aria-hidden="true" className="size-4" />
-              Training advantage
-            </p>
-            <h2
-              id="training-heading"
-              className="text-3xl font-bold uppercase sm:text-4xl"
-            >
-              {training.title}
-            </h2>
-            {training.summary.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-lg leading-relaxed text-navy-100"
-              >
-                {paragraph}
+      {training && (
+        <section
+          aria-labelledby="training-heading"
+          className="bg-navy-900 security-pattern py-14 text-white lg:py-20"
+        >
+          <div className="page-container grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <div className="flex flex-col gap-4">
+              <p className="flex items-center gap-2 font-heading text-sm font-semibold tracking-[0.3em] text-gold-400 uppercase">
+                <GraduationCap aria-hidden="true" className="size-4" />
+                Training advantage
               </p>
-            ))}
+              <h2
+                id="training-heading"
+                className="text-3xl font-bold uppercase sm:text-4xl"
+              >
+                {training.title}
+              </h2>
+              {training.summary.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-lg leading-relaxed text-navy-100"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div className="flex lg:justify-end">
+              <Button
+                asChild
+                variant="accent"
+                size="xl"
+                className={`${wrappingButtonClassName} max-w-full`}
+              >
+                <Link href={training.link.href}>
+                  {training.link.label}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
           </div>
-          <div className="flex lg:justify-end">
-            <Button
-              asChild
-              variant="accent"
-              size="xl"
-              className={`${wrappingButtonClassName} max-w-full`}
-            >
-              <Link href={training.link.href}>
-                {training.link.label}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 6. Industries */}
-      <section aria-labelledby="industries-heading" className="section-spacing">
+      <section
+        aria-labelledby="industries-heading"
+        className={sectionBackground("industries")}
+      >
         <div className="page-container flex flex-col gap-10">
           <SectionHeading
             id="industries-heading"
@@ -643,7 +703,11 @@ export default async function LocationPage({
             {industries.sections.map((industry) => (
               <article
                 key={industry.title}
-                className="flex h-full flex-col gap-4 rounded-xl border border-border p-6"
+                className={
+                  industriesOnPaper
+                    ? "flex h-full flex-col gap-4 rounded-xl bg-white p-6 shadow-sm"
+                    : "flex h-full flex-col gap-4 rounded-xl border border-border p-6"
+                }
               >
                 <h3 className="flex items-start gap-3 text-lg leading-snug font-bold text-navy-900 uppercase">
                   <Building2
@@ -674,10 +738,10 @@ export default async function LocationPage({
       </section>
 
       {/* Region-specific topics (shown once they have text) */}
-      {regionalFocus && regionalTopics.length > 0 && (
+      {regionalFocus && hasRegionalFocus && (
         <section
           aria-labelledby="regional-focus-heading"
-          className="bg-paper section-spacing"
+          className={sectionBackground("regionalFocus")}
         >
           <div className="page-container flex flex-col gap-10">
             <SectionHeading
@@ -799,7 +863,10 @@ export default async function LocationPage({
       )}
 
       {/* 8. Areas served and the office */}
-      <section aria-labelledby="areas-heading" className="section-spacing">
+      <section
+        aria-labelledby="areas-heading"
+        className={sectionBackground("areas")}
+      >
         <div className="page-container flex flex-col gap-10">
           <SectionHeading
             id="areas-heading"
@@ -914,16 +981,18 @@ export default async function LocationPage({
                   {areas.officeDescription}
                 </p>
               )}
-              <div className="relative mt-auto aspect-video overflow-hidden rounded-xl">
-                <Image
-                  src={areas.photo.image}
-                  alt={areas.photo.altText}
-                  fill
-                  sizes="(min-width: 1024px) 35vw, 100vw"
-                  placeholder="blur"
-                  className="object-cover"
-                />
-              </div>
+              {areas.photo && (
+                <div className="relative mt-auto aspect-video overflow-hidden rounded-xl">
+                  <Image
+                    src={areas.photo.image}
+                    alt={areas.photo.altText}
+                    fill
+                    sizes="(min-width: 1024px) 35vw, 100vw"
+                    placeholder="blur"
+                    className="object-cover"
+                  />
+                </div>
+              )}
             </div>
             <div className="flex flex-col gap-3">
               <div className="relative min-h-80 flex-1 overflow-hidden rounded-2xl border border-border bg-paper">
@@ -954,7 +1023,7 @@ export default async function LocationPage({
       {whyChoose && (
         <section
           aria-labelledby="why-choose-heading"
-          className="bg-paper section-spacing"
+          className={sectionBackground("whyChoose")}
         >
           <div className="page-container flex flex-col gap-10">
             <SectionHeading
@@ -995,7 +1064,10 @@ export default async function LocationPage({
 
       {/* Awards and memberships (optional) */}
       {awards && (
-        <section aria-labelledby="awards-heading" className="section-spacing">
+        <section
+          aria-labelledby="awards-heading"
+          className={sectionBackground("awards")}
+        >
           <div className="page-container flex flex-col gap-10">
             <SectionHeading
               id="awards-heading"
@@ -1022,96 +1094,96 @@ export default async function LocationPage({
       )}
 
       {/* 9. Getting started */}
-      <section
-        aria-labelledby="getting-started-heading"
-        className={
-          gettingStartedOnPaper ? "bg-paper section-spacing" : "section-spacing"
-        }
-      >
-        <div className="page-container flex flex-col gap-10">
-          <SectionHeading
-            id="getting-started-heading"
-            eyebrow="Getting started"
-            title={gettingStarted.title}
-            description={gettingStarted.introduction}
-          />
-          <ol
-            className={
-              gettingStarted.steps.length === 5
-                ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5"
-                : "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-            }
-          >
-            {gettingStarted.steps.map((step, index) => (
-              <li
-                key={step.text}
-                className={
-                  gettingStartedOnPaper
-                    ? "flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm"
-                    : "flex flex-col gap-3 rounded-xl bg-paper p-6"
-                }
-              >
-                <span className="font-heading text-sm font-semibold tracking-[0.2em] text-gold-700 uppercase">
-                  Step {index + 1}
-                </span>
-                {step.title && (
-                  <h3 className="text-lg leading-snug font-bold text-navy-900">
-                    {step.title}
-                  </h3>
-                )}
-                <p
+      {gettingStarted && (
+        <section
+          aria-labelledby="getting-started-heading"
+          className={sectionBackground("gettingStarted")}
+        >
+          <div className="page-container flex flex-col gap-10">
+            <SectionHeading
+              id="getting-started-heading"
+              eyebrow="Getting started"
+              title={gettingStarted.title}
+              description={gettingStarted.introduction}
+            />
+            <ol
+              className={
+                gettingStarted.steps.length === 5
+                  ? "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5"
+                  : "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+              }
+            >
+              {gettingStarted.steps.map((step, index) => (
+                <li
+                  key={step.text}
                   className={
-                    step.title
-                      ? "text-muted-foreground"
-                      : "leading-snug font-semibold text-navy-900"
+                    gettingStartedOnPaper
+                      ? "flex flex-col gap-3 rounded-xl bg-white p-6 shadow-sm"
+                      : "flex flex-col gap-3 rounded-xl bg-paper p-6"
                   }
                 >
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+                  <span className="font-heading text-sm font-semibold tracking-[0.2em] text-gold-700 uppercase">
+                    Step {index + 1}
+                  </span>
+                  {step.title && (
+                    <h3 className="text-lg leading-snug font-bold text-navy-900">
+                      {step.title}
+                    </h3>
+                  )}
+                  <p
+                    className={
+                      step.title
+                        ? "text-muted-foreground"
+                        : "leading-snug font-semibold text-navy-900"
+                    }
+                  >
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* 10. FAQ */}
-      <section
-        aria-labelledby="faq-heading"
-        className={
-          gettingStartedOnPaper ? "section-spacing" : "bg-paper section-spacing"
-        }
-      >
-        <div className="page-container flex flex-col gap-8">
-          <SectionHeading id="faq-heading" eyebrow="FAQ" title={faq.title} />
-          <div className="flex max-w-4xl flex-col gap-3">
-            {faq.items.map((item) => (
-              <details
-                key={item.question}
-                className="group rounded-xl border border-border bg-white open:shadow-md"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 [&::-webkit-details-marker]:hidden">
-                  <h3 className="font-heading text-lg leading-snug font-bold text-navy-900">
-                    {item.question}
-                  </h3>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="size-5 shrink-0 text-navy-700 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-                  />
-                </summary>
-                <div className="flex flex-col gap-3 border-t border-border px-5 py-4 leading-relaxed text-muted-foreground">
-                  {item.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                  {item.list && <CheckList items={item.list} />}
-                  {item.closingParagraphs?.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </details>
-            ))}
+      {faq && (
+        <section
+          aria-labelledby="faq-heading"
+          className={sectionBackground("faq")}
+        >
+          <div className="page-container flex flex-col gap-8">
+            <SectionHeading id="faq-heading" eyebrow="FAQ" title={faq.title} />
+            <div className="flex max-w-4xl flex-col gap-3">
+              {faq.items.map((item) => (
+                <details
+                  key={item.question}
+                  className="group rounded-xl border border-border bg-white open:shadow-md"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-lg leading-snug font-bold text-navy-900">
+                      {item.question}
+                    </h3>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-navy-700 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                    />
+                  </summary>
+                  <div className="flex flex-col gap-3 border-t border-border px-5 py-4 leading-relaxed text-muted-foreground">
+                    {item.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    {item.list && <CheckList items={item.list} />}
+                    {item.closingParagraphs?.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 11. Final call to action */}
       <section

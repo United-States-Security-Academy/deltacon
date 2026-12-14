@@ -29,6 +29,7 @@ const dallasFortWorth = findLocationBySlug("dallas-fort-worth-metro")!;
 const houstonSugarLand = findLocationBySlug("houston-metro-area")!;
 const elPaso = findLocationBySlug("el-paso-far-west-texas")!;
 const austin = findLocationBySlug("austin-central-texas")!;
+const sanAntonio = findLocationBySlug("san-antonio-metro-area")!;
 
 const existingPaths = new Set([
   ...services.map((service) => `/services/${service.slug}`),
@@ -49,7 +50,11 @@ describe("location pages", () => {
       "dallas-fort-worth-metro",
       "el-paso-far-west-texas",
       "austin-central-texas",
+      "san-antonio-metro-area",
     ]);
+    expect(sanAntonio.isHeadquarters).toBe(false);
+    expect(sanAntonio.office.phoneInternational).toBe("+12109841562");
+    expect(sanAntonio.office.postalCode).toBe("78205");
     expect(austin.isHeadquarters).toBe(false);
     expect(austin.office.phoneInternational).toBe("+15129064918");
     expect(austin.office.postalCode).toBe("78723");
@@ -76,6 +81,9 @@ describe("location pages", () => {
     expect(austin.search.title).toBe(
       "Austin Security Guard Services | Deltacon Security Group",
     );
+    expect(sanAntonio.search.title).toBe(
+      "San Antonio Security Guard Services | Deltacon Security",
+    );
   });
 
   it("never mentions a single $30/hour rate", () => {
@@ -94,6 +102,22 @@ describe("location pages", () => {
     expect(austin.pricing).toBeUndefined();
     expect(austin.government).toBeUndefined();
     expect(buildLocationBusinessData(austin)).not.toHaveProperty("priceRange");
+  });
+
+  it("leaves out the sections the San Antonio copy does not have", () => {
+    // The coverage-area document has no such text and no photos.
+    for (const section of [
+      "partner",
+      "pricing",
+      "training",
+      "government",
+      "gettingStarted",
+      "faq",
+    ] as const) {
+      expect(sanAntonio[section]).toBeUndefined();
+    }
+    expect(sanAntonio.areas.photo).toBeUndefined();
+    expect(sanAntonio.hero.tagline).toBeUndefined();
   });
 
   it("shows the published rate ranges", () => {
@@ -117,8 +141,8 @@ describe("location pages", () => {
   });
 
   it("answers each pricing FAQ in line with its rate table", () => {
-    const dallasAnswer = dallasFortWorth.faq.items
-      .find((item) =>
+    const dallasAnswer = dallasFortWorth
+      .faq!.items.find((item) =>
         item.question.startsWith("How much does a security guard"),
       )!
       .paragraphs.join(" ");
@@ -128,8 +152,10 @@ describe("location pages", () => {
         expect(dallasAnswer).toContain(formatRate(rate));
       }
     }
-    const houstonAnswer = houstonSugarLand.faq.items
-      .find((item) => item.question.startsWith("How much do security guards"))!
+    const houstonAnswer = houstonSugarLand
+      .faq!.items.find((item) =>
+        item.question.startsWith("How much do security guards"),
+      )!
       .paragraphs.join(" ");
     expect(houstonAnswer).toContain("$28 to $45");
     for (const text of [
@@ -158,7 +184,7 @@ describe("location pages", () => {
         ),
         ...(location.government ? [location.government.link.href] : []),
         ...(location.pricing ? [location.pricing.link.href] : []),
-        location.training.link.href,
+        ...(location.training ? [location.training.link.href] : []),
         ...(location.regionalFocus?.topics ?? []).flatMap((topic) =>
           (topic.links ?? []).map((link) => link.href),
         ),
@@ -189,7 +215,9 @@ describe("location pages", () => {
       if (location.pricing) {
         expect(location.pricing.link.href).toBe("/security-guard-pricing");
       }
-      expect(location.training.link.href).toBe("/training-advantage");
+      if (location.training) {
+        expect(location.training.link.href).toBe("/training-advantage");
+      }
     }
     expect(pricingGuide.costCategories).toHaveLength(8);
     expect(trainingAdvantage.academies.map((a) => a.licenseNumber)).toEqual([
@@ -243,6 +271,7 @@ describe("Locations menu", () => {
       "/locations/houston-metro-area",
       "/locations/dallas-fort-worth-metro",
       "/locations/austin-central-texas",
+      "/locations/san-antonio-metro-area",
     ]) {
       expect(isNavigationItemActive(path, locationsItem)).toBe(true);
     }
@@ -296,6 +325,7 @@ describe("location structured data", () => {
     ["Dallas–Fort Worth", dallasFortWorth, 13, 40],
     ["El Paso", elPaso, 6, 15],
     ["Austin", austin, 5, 22],
+    ["San Antonio", sanAntonio, 8, 32],
   ])(
     "lists the %s places served once each, with no county suffixes",
     (_name, location, countyCount, cityCount) => {
@@ -314,6 +344,7 @@ describe("location structured data", () => {
 
   it("builds each FAQPage from the questions the page shows", () => {
     for (const location of locations) {
+      if (!location.faq) continue;
       const faqPage = buildFaqPageData(location.faq.items);
       expect(faqPage.mainEntity).toHaveLength(location.faq.items.length);
     }

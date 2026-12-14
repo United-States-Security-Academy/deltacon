@@ -22,6 +22,10 @@ export const locationNavigationLinks: NavigationLink[] = [
     label: "Austin & Central Texas",
     href: "/locations/austin-central-texas",
   },
+  {
+    label: "Greater San Antonio Metro Area",
+    href: "/locations/san-antonio-metro-area",
+  },
 ];
 
 /**
