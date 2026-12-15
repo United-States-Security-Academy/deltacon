@@ -333,8 +333,8 @@ const trainingAdvantageLink: LocationLink = {
   href: "/training-advantage",
 };
 
-// Both markets currently publish the same estimated ranges (client rate
-// sheet "Estimated Security Service Billing Rates", 2026-11-14).
+// Every market with a rate table publishes the same estimated ranges (client
+// rate sheet "Estimated Security Service Billing Rates", 2026-11-14).
 const unarmedLevelTwo: LocationRate = {
   service: "Unarmed Security Officer – Level II",
   minimumPerHour: 28,
@@ -2347,8 +2347,8 @@ const elPasoFarWestTexas: Location = {
 // Copy: "Security Guard Services in Austin & Central Texas" landing page copy,
 // plus the "Landing page Austin TX" SEO sheet (page name, slug, meta title,
 // H1, calls to action, internal links and the two photos). The SEO sheet wins
-// where they differ. The copy has no pricing or government section, so the
-// page shows neither.
+// where they differ. The copy has no government section, so the page shows
+// none; the pricing section uses the company rate sheet.
 
 const austinCentralTexas: Location = {
   slug: "austin-central-texas",
@@ -2430,6 +2430,32 @@ const austinCentralTexas: Location = {
       altText:
         "Downtown Austin skyline at dusk above Lady Bird Lake, with the Texas State Capitol dome among the towers",
     },
+  },
+  // Same company rate sheet as Houston and Dallas; the wording follows the
+  // Houston pricing section.
+  pricing: {
+    title: "Transparent Security Guard Pricing in Austin & Central Texas",
+    summary: [
+      "At Deltacon Security Group, we believe prospective clients should understand the costs associated with professional security services.",
+      "We provide the following estimated hourly billing ranges to help businesses and property managers develop preliminary security budgets.",
+    ],
+    ratesTitle:
+      "Estimated Security Service Billing Rates – Austin & Central Texas",
+    ratesTableCaption:
+      "Estimated hourly billing rates for common security assignments in Austin and Central Texas",
+    rates: estimatedBillingRates,
+    disclaimer:
+      "Important Pricing Notice: These figures are preliminary budgeting estimates, not guaranteed contract rates, fixed prices, or binding offers. Actual pricing is determined by the specific assignment and may change based on staffing, scheduling, location, risk, and contractual requirements.",
+    proposal: {
+      title: "Request a Customized Security Proposal",
+      paragraphs: [
+        "Every property has different security requirements.",
+        "Deltacon develops customized written proposals based on the client's location, staffing requirements, coverage schedule, risk exposure, and operational needs.",
+        "Contact our Austin office for a security assessment and written proposal.",
+      ],
+      callPrompt: "Call:",
+    },
+    link: pricingGuideLink,
   },
   services: {
     title: "Comprehensive Security Services in Austin, TX",
@@ -2932,8 +2958,9 @@ const austinCentralTexas: Location = {
 // Copy: "Greater San Antonio Metro & South Central Texas Coverage Area"
 // (sections 5, 6 and 7: markets, website-ready copy and SEO settings). Its
 // planning sections (extended counties, priority cities, keyword targets)
-// are not on the page. The copy has no partner, training, getting-started or
-// FAQ section and no photos, so the page shows none of them.
+// are not on the page. The copy has no partner, training or getting-started
+// section and no photos, so the page shows none of them. The FAQ comes from
+// a separate document; the pricing section uses the company rate sheet.
 // TODO(site owner): the document asks to verify the communities, service
 // radius and credentials before publishing.
 
@@ -3024,6 +3051,32 @@ const sanAntonioMetroArea: Location = {
       ],
       citiesAndTowns: sanAntonioCommunities,
     },
+  },
+  // Same company rate sheet as Houston and Dallas; the wording follows the
+  // Houston pricing section.
+  pricing: {
+    title: "Transparent Security Guard Pricing in Greater San Antonio",
+    summary: [
+      "At Deltacon Security Group, we believe prospective clients should understand the costs associated with professional security services.",
+      "We provide the following estimated hourly billing ranges to help businesses and property managers develop preliminary security budgets.",
+    ],
+    ratesTitle:
+      "Estimated Security Service Billing Rates – Greater San Antonio Metro Area",
+    ratesTableCaption:
+      "Estimated hourly billing rates for common security assignments in the Greater San Antonio metro area",
+    rates: estimatedBillingRates,
+    disclaimer:
+      "Important Pricing Notice: These figures are preliminary budgeting estimates, not guaranteed contract rates, fixed prices, or binding offers. Actual pricing is determined by the specific assignment and may change based on staffing, scheduling, location, risk, and contractual requirements.",
+    proposal: {
+      title: "Request a Customized Security Proposal",
+      paragraphs: [
+        "Every property has different security requirements.",
+        "Deltacon develops customized written proposals based on the client's location, staffing requirements, coverage schedule, risk exposure, and operational needs.",
+        "Contact our San Antonio office for a security assessment and written proposal.",
+      ],
+      callPrompt: "Call:",
+    },
+    link: pricingGuideLink,
   },
   services: {
     title: "Security Services in Greater San Antonio & South Central Texas",
@@ -3274,6 +3327,84 @@ const sanAntonioMetroArea: Location = {
     paragraphs: [],
     officeTitle: "Our San Antonio Office",
     // TODO(site owner): add a photo of the San Antonio office or officers.
+  },
+  // Copy: "SAN ANTONIO - Frequently asked questions".
+  faq: {
+    title: "Frequently Asked Questions: Security Services in San Antonio",
+    items: [
+      {
+        question: "Does Deltacon provide armed security guards in San Antonio?",
+        paragraphs: [
+          "Yes. We provide commissioned Texas Level III officers for assignments that call for armed protection. Officer assignments depend on the site’s risk profile, licensing requirements and your post orders.",
+        ],
+      },
+      {
+        question:
+          "What is the difference between armed and unarmed security guards?",
+        paragraphs: [
+          "Unarmed Level II officers provide presence, access control, patrol and reporting. Armed Level III officers are commissioned to carry a firearm and are usually assigned to higher-risk sites or valuable assets. We’ll help you decide which level fits your property.",
+        ],
+      },
+      {
+        question: "How much does a security guard cost in San Antonio?",
+        paragraphs: [
+          // TODO(site owner): the client's copy says to verify these rates
+          // against current rates. They match the rate table above
+          // ($28 unarmed minimum to $45 armed/patrol maximum).
+          "Our planning estimates run about $28–$45 per hour for common unarmed, armed, fire watch and patrol assignments, with higher rates for personal protection, emergency response and off-duty law enforcement. See the pricing table above. Final pricing depends on the details of each contract.",
+        ],
+      },
+      {
+        question: "What is included in the hourly rate?",
+        paragraphs: [
+          "Wages, training, payroll taxes, workers’ compensation, liability insurance, uniforms and equipment, background screening, licensing, supervision and administration. See our pricing page for the full breakdown.",
+        ],
+      },
+      {
+        question: "How quickly can you start?",
+        paragraphs: [
+          "It depends on the number of officers, the location, licensing requirements and scheduling. Call 210-984-1562 with your start date and coverage needs, and we’ll tell you what is realistic. Emergency requests are evaluated through our 24/7 operations center.",
+        ],
+      },
+      {
+        question: "Do you provide fire watch in San Antonio?",
+        paragraphs: [
+          "Yes, scheduled and emergency. Contact us with the property address, the system impairment, required hours and any instructions from your fire marshal or authority having jurisdiction.",
+        ],
+      },
+      {
+        question: "Can you staff a gated community or HOA?",
+        paragraphs: [
+          "Yes. We provide gate attendants, visitor verification, roving patrols and clear reporting for boards and property managers.",
+        ],
+      },
+      {
+        question:
+          "Do you work with government agencies and military contractors?",
+        paragraphs: [
+          `Yes, subject to procurement requirements. We are an SBA-certified SDVOSB with SAM.gov and Texas CMBL registrations. Work on any military installation depends on contract award, authorization and installation access requirements. Contact ${governmentContactEmail}.`,
+        ],
+      },
+      {
+        question: "Are your officers licensed and trained?",
+        paragraphs: [
+          `Yes. Deltacon operates under Texas DPS Private Security License ${companyDetails.securityLicenseNumber}. Officers must meet applicable licensing, background screening and training requirements before assignment, and our in-house academies support ongoing training.`,
+        ],
+      },
+      {
+        question: "Can I see what my officers are doing?",
+        paragraphs: [
+          "Authorized clients can receive access to relevant DeltaGuard reports and activity as agreed in the contract.",
+        ],
+      },
+      {
+        question:
+          "Do you cover areas outside San Antonio, like New Braunfels or Boerne?",
+        paragraphs: [
+          "Yes. We serve eight counties across South Central Texas. See the coverage list above or call to confirm your location.",
+        ],
+      },
+    ],
   },
   finalCallToAction: {
     title: "Request a Customized Security Services Quote Today",

@@ -134,8 +134,8 @@ test("the Austin & Central Texas page is complete", async ({ page }) => {
   await expect(page).toHaveTitle(
     "Austin Security Guard Services | Deltacon Security Group",
   );
-  // The copy has no pricing or government section.
-  await expect(page.locator("#pricing")).toHaveCount(0);
+  // The company rate table (header plus 8 rates); no government section.
+  await expect(page.locator("#pricing table").getByRole("row")).toHaveCount(9);
   await expect(page.locator("#government-heading")).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "More Than a Security Guard Company" }),
@@ -167,10 +167,22 @@ test("the Greater San Antonio Metro Area page is complete", async ({
   await expect(page).toHaveTitle(
     "San Antonio Security Guard Services | Deltacon Security",
   );
-  // Only the sections the copy has: no pricing, FAQ or government.
-  await expect(page.locator("#pricing")).toHaveCount(0);
-  await expect(page.locator("details")).toHaveCount(0);
+  // The company rate table (header plus 8 rates); no government section.
+  const table = page.locator("#pricing table");
+  await expect(table.getByRole("row")).toHaveCount(9);
+  await expect(
+    table.getByRole("link", { name: "Request a Custom Quote" }),
+  ).toHaveAttribute("href", "/request-service?location=san-antonio-metro-area");
   await expect(page.locator("#government-heading")).toHaveCount(0);
+  // The FAQ: 11 questions; each opens to show its answer.
+  await expect(page.locator("#faq-heading")).toHaveText(
+    "Frequently Asked Questions: Security Services in San Antonio",
+  );
+  await expect(page.locator("details")).toHaveCount(11);
+  await page.getByText("Can you staff a gated community or HOA?").click();
+  await expect(
+    page.getByText("We provide gate attendants, visitor verification"),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Industries We Serve" }),
   ).toBeVisible();

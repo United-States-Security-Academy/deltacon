@@ -13,6 +13,7 @@ import {
   allCities,
   allCounties,
   describePriceRange,
+  faqAnswerAsText,
   findLocationBySlug,
   formatRate,
   locations,
@@ -98,21 +99,17 @@ describe("location pages", () => {
   });
 
   it("leaves out the sections the Austin copy does not have", () => {
-    // No pricing or government section in the source document.
-    expect(austin.pricing).toBeUndefined();
+    // No government section in the source document.
     expect(austin.government).toBeUndefined();
-    expect(buildLocationBusinessData(austin)).not.toHaveProperty("priceRange");
   });
 
   it("leaves out the sections the San Antonio copy does not have", () => {
     // The coverage-area document has no such text and no photos.
     for (const section of [
       "partner",
-      "pricing",
       "training",
       "government",
       "gettingStarted",
-      "faq",
     ] as const) {
       expect(sanAntonio[section]).toBeUndefined();
     }
@@ -120,8 +117,27 @@ describe("location pages", () => {
     expect(sanAntonio.hero.tagline).toBeUndefined();
   });
 
+  it("answers the San Antonio questions from the client's FAQ", () => {
+    const questions = sanAntonio.faq!.items.map((item) => item.question);
+    expect(questions).toHaveLength(11);
+    expect(questions[0]).toBe(
+      "Does Deltacon provide armed security guards in San Antonio?",
+    );
+    const answers = sanAntonio.faq!.items.map(faqAnswerAsText).join(" ");
+    expect(answers).toContain("B05205701");
+    expect(answers).toContain("gov@deltacon1.com");
+    expect(answers).toContain("210-984-1562");
+    // The cost answer points to the page's own rate table.
+    expect(answers).toContain("See the pricing table above.");
+  });
+
   it("shows the published rate ranges", () => {
-    for (const location of [houstonSugarLand, dallasFortWorth]) {
+    for (const location of [
+      houstonSugarLand,
+      dallasFortWorth,
+      austin,
+      sanAntonio,
+    ]) {
       expect(
         location.pricing!.rates.map((rate) => [rate.service, formatRate(rate)]),
       ).toEqual([
