@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { deltaguardAppPath } from "@/config/deltaguard-app";
 import { industries } from "@/config/industries";
 import { locations } from "@/config/locations";
 import { serviceLinesWithContent } from "@/config/service-lines";
@@ -38,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       page(serviceLine.href, 0.8),
     ),
     page("/industries", 0.8),
+    page(deltaguardAppPath, 0.8),
     ...industries.map((industry) => page(`/industries/${industry.slug}`, 0.7)),
     page("/training", 0.8),
     ...trainingCourses.map((course) => page(`/training/${course.slug}`, 0.7)),

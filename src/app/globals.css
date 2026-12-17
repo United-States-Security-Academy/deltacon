@@ -498,11 +498,126 @@
 }
 
 /* Fine diagonal gold pinstripes for the navbar. Thin and faint, so the
-   background stays the same dark navy as the contact bar above it. */
+   background stays a solid dark navy. */
 @utility navbar-stripes {
   background-image: repeating-linear-gradient(
     135deg,
     rgb(201 164 76 / 0.07) 0 1px,
     transparent 1px 22px
   );
+}
+
+/* --------------------------------------------------------------------------
+   DeltaGuard app page (/technologies/deltaguard-app)
+   - App screen cycle: the phone shows each screenshot in turn, with a
+     matching caption and progress bar. Hovering pauses it. With reduced
+     motion only the first screen and caption are shown.
+   - Radar rings ripple out from the command center; device mock-ups float.
+   -------------------------------------------------------------------------- */
+
+@keyframes app-screen-cycle {
+  0% {
+    opacity: 0;
+  }
+  3%,
+  31% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes app-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  33.3% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  33.4%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes radar-ripple {
+  from {
+    transform: scale(0.55);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Without motion: the first screen and caption only. */
+.app-screen-cycle > :not(:first-child) {
+  opacity: 0;
+}
+.app-progress-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.radar-ring {
+  opacity: 0.18;
+}
+.stage-connector {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-screen-cycle > * {
+    animation: app-screen-cycle 15s linear infinite both;
+  }
+  .app-screen-cycle > :nth-child(2),
+  .app-progress-track:nth-child(2) .app-progress-fill {
+    animation-delay: 5s;
+  }
+  .app-screen-cycle > :nth-child(3),
+  .app-progress-track:nth-child(3) .app-progress-fill {
+    animation-delay: 10s;
+  }
+  .app-progress-fill {
+    animation: app-progress-fill 15s linear infinite both;
+  }
+  .app-showcase:hover *,
+  .app-showcase:focus-within * {
+    animation-play-state: paused;
+  }
+
+  .radar-ring {
+    animation: radar-ripple 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  }
+  .radar-ring:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+  .radar-ring:nth-child(3) {
+    animation-delay: 3s;
+  }
+
+  .float-gentle {
+    animation: float-gentle 7s ease-in-out infinite;
+  }
+  .float-gentle-delayed {
+    animation: float-gentle 7s ease-in-out -3.5s infinite;
+  }
+
+  [data-revealed="animate"] .stage-connector {
+    animation: draw-line 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
 }

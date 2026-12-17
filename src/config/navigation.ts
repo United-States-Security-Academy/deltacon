@@ -1,3 +1,4 @@
+import { deltaguardAppName, deltaguardAppPath } from "./deltaguard-app";
 import { locationNavigationLinks } from "./location-links";
 import { serviceLines } from "./service-lines";
 
@@ -16,6 +17,13 @@ export const mainNavigationLinks: MainNavigationItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", children: serviceLines },
   { label: "Industries", href: "/industries" },
+  // No Technologies overview page yet: the label opens the DeltaGuard App
+  // page, like "Training" opens Training Courses.
+  {
+    label: "Technologies",
+    href: deltaguardAppPath,
+    children: [{ label: deltaguardAppName, href: deltaguardAppPath }],
+  },
   {
     label: "Training",
     href: "/training",
@@ -54,6 +62,7 @@ export const footerQuickLinks: NavigationLink[] = [
   { label: "Services", href: "/services" },
   { label: "Government Contracting", href: "/government-contracting" },
   { label: "Industries", href: "/industries" },
+  { label: deltaguardAppName, href: deltaguardAppPath },
   { label: "Training", href: "/training" },
   { label: "Licensing Guide", href: "/guide" },
   { label: "Blog & Media", href: "/blog" },

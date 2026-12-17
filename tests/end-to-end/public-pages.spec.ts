@@ -390,6 +390,12 @@ test("Training, Locations and Blog & Media open their own menus", async ({
       "/training",
       "Security training & licensing",
     ],
+    [
+      "Technologies",
+      "DeltaGuard App",
+      "/technologies/deltaguard-app",
+      "Advanced Security Technology & Guard Management",
+    ],
     ["Blog & Media", "Gallery", "/gallery", "Deltacon in action"],
     ["Blog & Media", "Blog", "/blog", "News & insights"],
     [
@@ -436,6 +442,48 @@ test("Training, Locations and Blog & Media open their own menus", async ({
       page.getByRole("heading", { level: 1, name: heading }),
     ).toBeVisible();
   }
+});
+
+test("the DeltaGuard App page shows the app and its safeguards", async ({
+  page,
+}) => {
+  await page.goto("/technologies/deltaguard-app");
+  await expect(page).toHaveTitle(
+    "DeltaGuard App: Security Technology & Guard Management | Deltacon Security Group",
+  );
+  // Both calls to action open the request form.
+  await expect(
+    page.getByRole("link", {
+      name: "Request a Security Technology Demonstration",
+    }),
+  ).toHaveAttribute("href", "/request-service");
+  await expect(
+    page.getByRole("link", { name: "Request a Live Demonstration" }),
+  ).toHaveAttribute("href", "/request-service");
+  // The 12 features, each a card with its own heading.
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Advanced Mobile Security Application Features",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 3, name: "SOS Emergency Panic Button" }),
+  ).toBeVisible();
+  // Real app screens, described for screen readers.
+  await expect(
+    page.getByRole("img", { name: /DeltaGuard dashboard/ }),
+  ).toHaveCount(1);
+  // The required notices are on the page.
+  await expect(
+    page.getByText(/does not replace direct contact with 911/),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/does not represent a claim that Deltacon/),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /www\.safetyact\.gov/ }),
+  ).toHaveAttribute("href", "https://www.safetyact.gov");
 });
 
 test("the Services dropdown opens each line of business", async ({ page }) => {

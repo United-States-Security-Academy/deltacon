@@ -76,6 +76,11 @@ export const searchMetadataByPath: Record<string, SearchMetadata> = {
     description:
       "See what goes into a professional security guard hourly bill rate: wages, payroll taxes, insurance, training, uniforms, licensing, supervision and overhead.",
   },
+  "/technologies/deltaguard-app": {
+    title: "DeltaGuard App: Security Technology & Guard Management",
+    description:
+      "GPS officer tracking, digital guard tours, SOS alerts, lone-worker checks and electronic reports, backed by our 24/7 Security Command Operations Center.",
+  },
   "/training-advantage": {
     title: "Our Training Advantage: Two Texas Security Academies",
     description:
