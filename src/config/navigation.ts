@@ -17,6 +17,8 @@ export const mainNavigationLinks: MainNavigationItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", children: serviceLines },
   { label: "Industries", href: "/industries" },
+  // "Locations" opens the /locations hub; its list goes to each location.
+  { label: "Locations", href: "/locations", children: locationNavigationLinks },
   // No Technologies overview page yet: the label opens the DeltaGuard App
   // page, like "Training" opens Training Courses.
   {
@@ -32,8 +34,7 @@ export const mainNavigationLinks: MainNavigationItem[] = [
       { label: "Licensing Guide", href: "/guide" },
     ],
   },
-  // "Locations" opens the /locations hub; its list goes to each location.
-  { label: "Locations", href: "/locations", children: locationNavigationLinks },
+  
   {
     label: "Blog & Media",
     href: "/blog",
