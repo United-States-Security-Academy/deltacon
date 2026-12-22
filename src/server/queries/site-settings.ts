@@ -47,7 +47,7 @@ const getCachedContactDetails = unstable_cache(
 );
 
 /**
- * Contact details shown in the top bar and footer, as saved in
+ * Contact details shown in the footer, as saved in
  * Admin → Settings. Falls back to the defaults in config/company-details.ts if
  * the settings row is missing or the database cannot be reached, so the site
  * never breaks because of this lookup.

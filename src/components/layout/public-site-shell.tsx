@@ -22,7 +22,12 @@ export async function PublicSiteShell({ children }: { children: ReactNode }) {
       <main id={mainContentId} tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
-      <SiteFooter socialLinks={contactDetails.socialLinks} />
+      <SiteFooter
+        email={contactDetails.email}
+        phoneDisplay={contactDetails.phoneDisplay}
+        phoneInternational={contactDetails.phoneInternational}
+        socialLinks={contactDetails.socialLinks}
+      />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 
 import { CompanyLogo } from "@/components/layout/company-logo";
@@ -16,14 +16,23 @@ import {
 import { footerQuickLinks } from "@/config/navigation";
 
 type SiteFooterProps = {
+  /** From the saved site settings (config/company-details.ts as fallback). */
+  email: string;
+  phoneDisplay: string;
+  phoneInternational: string;
   socialLinks: SocialLink[];
 };
 
 /**
- * Site footer. By design it does not show the email or phone number (those
- * are only in the top contact bar); it does show the office address.
+ * Site footer: company summary, the general email, every office (address
+ * and phone) and the quick links.
  */
-export function SiteFooter({ socialLinks }: SiteFooterProps) {
+export function SiteFooter({
+  email,
+  phoneDisplay,
+  phoneInternational,
+  socialLinks,
+}: SiteFooterProps) {
   const currentYear = new Date().getFullYear();
   // Real profiles saved in the site settings, else those in the config;
   // placeholder links to a platform's home page are never shown.
@@ -34,6 +43,8 @@ export function SiteFooter({ socialLinks }: SiteFooterProps) {
       : keepRealSocialProfiles(companyDetails.socialLinks);
   const { streetAddress, city, stateCode, postalCode } =
     companyDetails.officeAddress;
+  // Written with hyphens, like the other offices' numbers below.
+  const headquartersPhoneDisplay = phoneDisplay.replaceAll(".", "-");
   // The headquarters address comes from company details; other offices
   // (and the headquarters page link) from config/locations.ts.
   const headquartersLocation = locations.find(
@@ -61,6 +72,22 @@ export function SiteFooter({ socialLinks }: SiteFooterProps) {
             {companyDetails.motto}
           </p>
           <div className="flex flex-col gap-4">
+            {/* Company-wide email, first in the contact details. */}
+            <address className="not-italic">
+              <p className="mb-1 text-xs font-semibold tracking-wider text-gold-400 uppercase">
+                Email us
+              </p>
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex gap-3 rounded-sm text-sm leading-relaxed transition-colors hover:text-gold-300"
+              >
+                <Mail
+                  aria-hidden="true"
+                  className="mt-0.5 size-5 shrink-0 text-gold-500"
+                />
+                {email}
+              </a>
+            </address>
             <address className="not-italic">
               <p className="mb-1 text-xs font-semibold tracking-wider text-gold-400 uppercase">
                 {headquartersLocation ? (
@@ -93,6 +120,12 @@ export function SiteFooter({ socialLinks }: SiteFooterProps) {
                     (opens Google Maps in a new tab)
                   </span>
                 </span>
+              </a>
+              <a
+                href={`tel:${phoneInternational}`}
+                className="mt-1 ml-8 block text-sm transition-colors hover:text-gold-300"
+              >
+                {headquartersPhoneDisplay}
               </a>
             </address>
             {/* Other offices, from config/locations.ts. */}
