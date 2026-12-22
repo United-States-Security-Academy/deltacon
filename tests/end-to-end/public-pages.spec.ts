@@ -484,6 +484,15 @@ test("the DeltaGuard App page shows the app and its safeguards", async ({
   await expect(
     page.getByRole("link", { name: /www\.safetyact\.gov/ }),
   ).toHaveAttribute("href", "https://www.safetyact.gov");
+  // The FAQ: 9 questions that open to show their answers.
+  await expect(page.locator("#faq-heading")).toHaveText(
+    "Frequently Asked Questions",
+  );
+  await expect(page.locator("details")).toHaveCount(9);
+  await page.getByText("How does DeltaGuard verify security patrols?").click();
+  await expect(
+    page.getByText(/digital guard tour records, designated checkpoint/),
+  ).toBeVisible();
 });
 
 test("the Services dropdown opens each line of business", async ({ page }) => {

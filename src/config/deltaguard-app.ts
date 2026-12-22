@@ -1,3 +1,5 @@
+import type { LocationFaq } from "./locations";
+
 /*
  * /technologies/deltaguard-app: Deltacon's mobile security management and
  * guard tour application. All page text lives here, in the client's wording
@@ -355,6 +357,67 @@ export const deltaguardApp = {
       "Sports venues and special events.",
       "Places of worship.",
     ],
+  },
+
+  // Copy: "What is DeltaGuard" (client FAQ), word for word.
+  faq: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "What is DeltaGuard?",
+        paragraphs: [
+          "DeltaGuard is Deltacon Security Group's integrated security workforce management platform, designed to support officer monitoring, patrol verification, incident reporting, workforce coordination and authorized client access.",
+        ],
+      },
+      {
+        question: "Can clients monitor their assigned security officers?",
+        paragraphs: [
+          "Authorized client representatives may access relevant officer location, attendance and operational information according to their contracted service configuration and assigned permissions.",
+        ],
+      },
+      {
+        question: "How does DeltaGuard verify security patrols?",
+        paragraphs: [
+          "DeltaGuard uses digital guard tour records, designated checkpoint documentation and GPS location information to support verification of assigned patrol activities.",
+        ],
+      },
+      {
+        question: "Does DeltaGuard provide emergency SOS alerts?",
+        paragraphs: [
+          "Yes. The advertised application includes an SOS function connected to Deltacon's 24/7 Security Command Operations Center. It does not replace calling 911 during an immediate emergency.",
+        ],
+      },
+      {
+        question: "Can DeltaGuard support multiple properties?",
+        paragraphs: [
+          "DeltaGuard is designed to support security operations across individual properties and geographically dispersed assignments through centralized operational management.",
+        ],
+      },
+      {
+        question: "Does DeltaGuard support fire watch services?",
+        paragraphs: [
+          "Its digital patrol documentation, incident reporting and officer monitoring capabilities can support fire watch assignments, subject to applicable fire code and site-specific requirements.",
+        ],
+      },
+      {
+        question: "Is DeltaGuard suitable for government security contracts?",
+        paragraphs: [
+          "Its workforce accountability, reporting and patrol documentation capabilities can support government contract requirements when appropriately configured.",
+        ],
+      },
+      {
+        question: "Is DeltaGuard certified under the DHS SAFETY Act?",
+        paragraphs: [
+          "Deltacon's published page does not claim DHS SAFETY Act Designation or Certification. Its integrated security approach is designed to support capabilities relevant to anti-terrorism preparedness.",
+        ],
+      },
+      {
+        question: "How can my organization request a DeltaGuard demonstration?",
+        paragraphs: [
+          "Prospective clients can request a demonstration through Deltacon Security Group's website to discuss the platform and their specific security requirements.",
+        ],
+      },
+    ] satisfies LocationFaq[],
   },
 
   finalCallToAction: {

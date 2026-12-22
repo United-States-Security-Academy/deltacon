@@ -3,6 +3,7 @@ import {
   BadgeCheck,
   Building2,
   CalendarClock,
+  ChevronDown,
   CircleCheck,
   Clock,
   ClipboardList,
@@ -47,6 +48,7 @@ import deltaguardWelfareBoardImage from "@/assets/technology/deltaguard-welfare-
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { UssaLinkedText } from "@/components/sections/ussa-linked-text";
+import { StructuredDataScript } from "@/components/seo/structured-data-script";
 import {
   BrowserFrame,
   PhoneFrame,
@@ -60,6 +62,7 @@ import {
 import { requestServiceLink } from "@/config/navigation";
 import { ussaAcademyWebsiteUrl } from "@/config/training-courses";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
+import { buildFaqPageData } from "@/lib/seo/structured-data";
 
 // Title and description come from config/search-metadata.ts.
 export const metadata = createPageMetadata({
@@ -154,6 +157,7 @@ export default function DeltaguardAppPage() {
     clientValue,
     difference,
     industries,
+    faq,
     finalCallToAction,
   } = deltaguardApp;
 
@@ -922,7 +926,41 @@ export default function DeltaguardAppPage() {
         </div>
       </section>
 
-      {/* 12. Closing call to action */}
+      {/* 12. Frequently asked questions (also FAQPage structured data) */}
+      <section
+        aria-labelledby="faq-heading"
+        className="bg-paper section-spacing"
+      >
+        <StructuredDataScript data={buildFaqPageData(faq.items)} />
+        <div className="page-container flex flex-col gap-8">
+          <SectionHeading id="faq-heading" eyebrow="FAQ" title={faq.title} />
+          <div data-reveal-stagger className="flex max-w-4xl flex-col gap-3">
+            {faq.items.map((item) => (
+              <details
+                key={item.question}
+                className="group rounded-xl border border-border bg-white transition-shadow open:shadow-md hover:border-gold-500/60"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-heading text-lg leading-snug font-bold text-navy-900">
+                    {item.question}
+                  </h3>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-navy-700 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  />
+                </summary>
+                <div className="flex flex-col gap-3 border-t border-border px-5 py-4 leading-relaxed text-muted-foreground">
+                  {item.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Closing call to action */}
       <section
         aria-labelledby="deltaguard-call-to-action-heading"
         className="relative overflow-hidden bg-navy-975 text-white"
